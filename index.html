@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1a">
+  <meta name="description" content="Проект за дигитална поверителност, търсене без реклами и директен криптиран чат.">
+  <title>Tishina — дигитална поверителност и свободен разговор</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d1a;
+      --panel: rgba(15, 23, 42, .78);
+      --panel-strong: #111a2d;
+      --line: rgba(148, 163, 184, .14);
+      --muted: #e2e8f0;
+      --text: #f8fafc;
+      --blue: #66a8ff;
+      --violet: #9c7bff;
+      --cyan: #66e4ed;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(52, 94, 191, .19), transparent 34%),
+        radial-gradient(ellipse at 82% 76%, rgba(118, 62, 187, .14), transparent 33%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: -.01em;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; }
+    .app {
+      height: 100vh;
+      height: 100svh;
+      display: grid;
+      grid-template-rows: 54px minmax(0, 1fr) auto;
+      overflow: hidden;
+      position: relative;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 13, 26, .62);
+      backdrop-filter: blur(18px);
+      z-index: 2;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 16px; font-weight: 720; letter-spacing: -.035em; }
+    .brand-mark {
+      width: 31px; height: 31px; display: grid; place-items: center;
+      border-radius: 10px; background: linear-gradient(145deg, rgba(97, 158, 255, .22), rgba(151, 110, 255, .17));
+      border: 1px solid rgba(133, 170, 255, .24); color: #b7ceff;
+    }
+    .brand-mark svg { width: 17px; height: 17px; }
+    .top-note { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 14px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #64e3be; box-shadow: 0 0 12px rgba(100, 227, 190, .7); }
+    .workspace { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 146px; }
+    .stage { min-width: 0; min-height: 0; display: grid; place-items: center; padding: 6px 20px; overflow: hidden; }
+    .view { display: none; width: min(100%, 1120px); max-height: 100%; animation: appear .24s ease both; }
+    .view.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; color: #a9bded;
+      text-transform: uppercase; letter-spacing: .1em; font-weight: 700; font-size: 13px;
+    }
+    .eyebrow::before { content: ""; width: 17px; height: 1px; background: linear-gradient(90deg, var(--blue), var(--violet)); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.08; letter-spacing: -.055em; margin: 18px 0 14px; font-weight: 720; }
+    h2 { font-size: clamp(30px, 3vw, 42px); line-height: 1.08; letter-spacing: -.045em; margin: 8px 0; }
+    .gradient-text { background: linear-gradient(95deg, #f3f6ff 3%, #a9c7ff 58%, #bda5ff 100%); background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { max-width: 620px; color: #e2e8f0; font-size: 18px; line-height: 1.42; margin-bottom: 10px; }
+    .home-layout { display: grid; grid-template-columns: minmax(310px, .92fr) minmax(430px, 1.08fr); gap: clamp(18px, 2vw, 32px); align-items: center; }
+    .home-copy { width: 100%; max-width: 580px; justify-self: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .logo-word { display: block; width: 100%; text-align: center; font-size: clamp(38px, 5vw, 58px); font-weight: 800; letter-spacing: -.075em; line-height: .95; margin: 0 auto 16px auto; }
+    .logo-word span:nth-child(4n+1) { color: #70a9ff; }
+    .logo-word span:nth-child(4n+2) { color: #ff6b78; }
+    .logo-word span:nth-child(4n+3) { color: #ffd166; }
+    .logo-word span:nth-child(4n) { color: #62d6a5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .home-copy .actions, .home-copy .pill-row { justify-content: center; }
+    .button {
+      min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 0 13px; border: 1px solid rgba(133, 167, 255, .22); border-radius: 12px;
+      background: linear-gradient(135deg, rgba(72, 115, 214, .22), rgba(121, 82, 205, .2));
+      color: #f8fafc; font-weight: 700; font-size: 14px; cursor: pointer; transition: .2s ease;
+    }
+    .button:hover { border-color: rgba(151, 183, 255, .55); transform: translateY(-1px); background-color: rgba(98, 136, 222, .22); }
+    .button.secondary { background: rgba(255,255,255,.025); color: #c1cbe0; border-color: var(--line); }
+    .button svg { width: 15px; height: 15px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .pill { border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 999px; padding: 4px 9px; color: #e2e8f0; font-size: 12px; }
+    .mockup {
+      min-width: 0; border: 1px solid rgba(156, 177, 225, .2); background: linear-gradient(145deg, rgba(23, 33, 56, .96), rgba(11, 17, 31, .97));
+      border-radius: 19px; box-shadow: 0 24px 85px rgba(0, 0, 0, .35), 0 0 45px rgba(93, 113, 207, .08);
+      overflow: hidden; transform: perspective(1100px) rotateY(-2deg);
+    }
+    .mock-top { height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--line); color: #cbd5e1; font-size: 12px; }
+    .window-dot { width: 7px; height: 7px; border-radius: 50%; background: #43516b; }
+    .address { margin: 0 auto; padding: 3px 12px; background: rgba(255,255,255,.035); border-radius: 7px; min-width: 42%; text-align: center; color: #e2e8f0; }
+    .mock-content { padding: 13px; }
+    .mock-nav { display: flex; justify-content: space-between; align-items: center; color: #f8fafc; font-weight: 720; font-size: 14px; }
+    .mock-nav span { color: #e2e8f0; font-weight: 600; font-size: 11px; }
+    .mock-search { margin: 10px auto 8px; display: flex; align-items: center; gap: 9px; max-width: 390px; height: 34px; border: 1px solid rgba(124, 160, 237, .2); background: rgba(3, 9, 20, .58); border-radius: 10px; padding: 0 11px; color: #e2e8f0; font-size: 13px; }
+    .search-glyph { color: #7bacff; font-size: 15px; }
+    .mock-result { padding: 8px 10px; border: 1px solid rgba(137, 161, 206, .1); border-radius: 10px; margin-top: 6px; background: rgba(255,255,255,.018); }
+    .result-title { color: #a8c7ff; font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+    .result-text { color: #cbd5e1; font-size: 12px; line-height: 1.4; }
+    .chat-peek { position: absolute; right: 12px; bottom: 12px; width: 204px; padding: 10px; border: 1px solid rgba(143, 125, 246, .3); background: rgba(20, 23, 46, .97); border-radius: 13px; box-shadow: 0 12px 35px rgba(0,0,0,.4); }
+    .mock-wrap { position: relative; }
+    .chat-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .chat-head small { color: #9ff0cf; font-weight: 600; font-size: 10px; }
+    .bubble { padding: 6px 8px; border-radius: 9px 9px 9px 3px; background: rgba(118, 94, 219, .2); color: #f1f5f9; font-size: 11px; line-height: 1.35; }
+    .mock-input { margin-top: 6px; height: 22px; border: 1px solid rgba(255,255,255,.12); border-radius: 6px; color: #cbd5e1; padding: 3px 7px; font-size: 9px; }
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .feature {
+      min-height: 140px; padding: 11px; border: 1px solid var(--line); border-radius: 15px;
+      background: linear-gradient(145deg, rgba(21, 31, 53, .78), rgba(12, 19, 34, .68));
+    }
+    .feature-icon { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(118, 156, 246, .21); border-radius: 11px; background: rgba(91, 128, 218, .12); color: #9abaff; margin-bottom: 8px; }
+    .feature-icon svg { width: 17px; height: 17px; }
+    .feature h3 { font-size: 16px; margin-bottom: 4px; letter-spacing: -.02em; }
+    .feature p { color: #e2e8f0; font-size: 17px; line-height: 1.35; margin-bottom: 0; }
+    .page-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .75fr); gap: 20px; align-items: center; }
+    .info-panel { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(20, 29, 49, .85), rgba(12, 18, 32, .78)); border-radius: 17px; padding: 15px; }
+    .info-panel h3 { font-size: 17px; margin-bottom: 5px; }
+    .info-panel p { color: #e2e8f0; font-size: 17px; line-height: 1.4; margin-bottom: 0; }
+    .id-card { display: flex; align-items: center; gap: 10px; margin: 12px 0; padding: 10px; border: 1px solid rgba(118, 156, 246, .16); border-radius: 12px; background: rgba(4, 10, 22, .45); }
+    .avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #5f92ed, #9369d8); font-weight: 800; }
+    .id-card strong { display: block; font-size: 14px; }
+    .id-card small { color: #cbd5e1; font-size: 12px; }
+    .id-code { margin-left: auto; color: #c4d2ff; font: 12px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .steps { display: grid; gap: 7px; margin-top: 10px; }
+    .step { display: flex; gap: 9px; align-items: flex-start; color: #e2e8f0; font-size: 17px; line-height: 1.35; }
+    .step-num { display: grid; place-items: center; width: 22px; height: 22px; flex: 0 0 22px; border-radius: 7px; background: rgba(110, 140, 230, .15); color: #c4d2ff; font-size: 11px; font-weight: 700; }
+    .search-demo { border: 1px solid rgba(128, 158, 235, .2); border-radius: 16px; background: rgba(7, 12, 24, .6); padding: 15px; }
+    .search-field { display: flex; gap: 8px; margin: 10px 0; }
+    .search-field input { min-width: 0; flex: 1; height: 40px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; outline: 0; color: var(--text); font: inherit; font-size: 15px; }
+    .search-field input:focus { border-color: rgba(116, 154, 245, .6); }
+    .search-response { min-height: 22px; color: #e2e8f0; font-size: 14px; }
+    .search-response a { color: #8db4ff; text-decoration: underline; text-underline-offset: 3px; }
+    .principle { padding: 15px; border-left: 2px solid #9a7cff; background: linear-gradient(90deg, rgba(124, 93, 224, .1), rgba(124, 93, 224, 0)); color: #e2e8f0; font-size: 18px; line-height: 1.45; margin: 12px 0; }
+    .principle strong { color: #f0edff; }
+    .github-card { display: flex; align-items: center; gap: 11px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); padding: 12px; margin-bottom: 7px; }
+    .github-icon { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 11px; background: #1c2740; color: #d7e2fa; flex: 0 0 35px; }
+    .github-icon svg { width: 18px; height: 18px; }
+    .github-card strong { display: block; font-size: 17px; }
+    .github-card small { display: block; color: #e2e8f0; font-size: 17px; margin-top: 2px; }
+    .github-card .arrow { margin-left: auto; color: #8897b2; }
+    .rail { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; border-left: 1px solid var(--line); background: rgba(8, 13, 26, .37); padding: 8px 7px; }
+    .nav-item { width: 128px; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; background: transparent; color: #cbd5e1; border-radius: 14px; font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; transition: .18s ease; }
+    .nav-item svg { width: 20px; height: 20px; }
+    .nav-item:hover { color: #cdd9f5; background: rgba(255,255,255,.035); }
+    .nav-item.active { color: #c7d7ff; border-color: rgba(130, 161, 243, .19); background: linear-gradient(145deg, rgba(76, 115, 204, .18), rgba(121, 87, 205, .11)); box-shadow: inset 0 1px rgba(255,255,255,.045); }
+    .footer {
+      min-height: 72px; border-top: 1px solid var(--line); background: rgba(8, 13, 26, .82);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; padding: 4px 12px;
+      z-index: 2;
+    }
+    .languages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+    .language, .english { min-height: 30px; margin: 0; border: 0; border-radius: 6px; padding: 4px 10px; background: transparent; font-family: inherit; font-size: 14px; font-weight: 600; color: #cbd5e1; letter-spacing: normal; cursor: pointer; transition: .15s ease; }
+    .language:hover, .language.active, .english:hover, .english.active { background: rgba(111, 143, 223, .14); }
+    .language.active, .english.active { color: #fff; }
+    .footer-bottom { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #e2e8f0; font-size: 14px; text-align: center; }
+    .copyright { border-left: 0; padding-left: 0; }
+    .mobile-title { display: none; }
+    @media (max-width: 900px) {
+      .topbar { padding: 0 24px; }
+      .stage { padding: 20px 22px; }
+      .home-layout { grid-template-columns: minmax(260px, .86fr) minmax(340px, 1.14fr); gap: 22px; }
+      .chat-peek { right: 10px; bottom: 11px; width: 180px; }
+      .feature { padding: 13px; min-height: 135px; }
+    }
+    @media (max-width: 680px) {
+      .app { grid-template-rows: 48px minmax(0,1fr) auto; }
+      .topbar { padding: 0 16px; }
+      .top-note { font-size: 10px; }
+      .workspace { grid-template-columns: minmax(0,1fr) 68px; }
+      .rail { gap: 5px; padding: 8px 4px; }
+      .nav-item { width: 58px; min-height: 57px; font-size: 8px; gap: 4px; }
+      .nav-item svg { width: 16px; height: 16px; }
+      .stage { padding: 8px 13px; align-items: start; overflow: hidden; }
+      .view { max-height: 100%; overflow: hidden; }
+      .home-layout, .page-grid { grid-template-columns: 1fr; gap: 14px; }
+      .logo-word { font-size: 37px; }
+      h1 { font-size: 27px; margin: 8px 0; }
+      h2 { font-size: 25px; margin: 8px 0; }
+      .lead { font-size: 11px; line-height: 1.55; margin-bottom: 11px; }
+      .eyebrow { font-size: 8px; }
+      .mockup { display: none; }
+      .pill-row { margin-top: 12px; }
+      .features { gap: 7px; margin-top: 12px; }
+      .feature { padding: 10px; min-height: 0; }
+      .feature-icon { width: 27px; height: 27px; margin-bottom: 7px; }
+      .feature-icon svg { width: 14px; height: 14px; }
+      .feature h3 { font-size: 10px; margin-bottom: 4px; }
+      .feature p { font-size: 8px; line-height: 1.4; }
+      .info-panel { padding: 13px; }
+      .info-panel h3 { font-size: 12px; }
+      .info-panel p { font-size: 10px; }
+      .steps { gap: 7px; margin-top: 11px; }
+      .step { font-size: 9px; }
+      .id-card { margin: 10px 0; padding: 9px; }
+      .search-demo { padding: 13px; }
+      .search-field { margin: 10px 0; }
+      .principle { font-size: 11px; padding: 13px; margin: 12px 0; }
+      .github-card { padding: 10px; margin-bottom: 7px; }
+      .footer { min-height: 72px; padding: 3px 8px; gap: 2px; }
+      .footer-bottom { font-size: 7px; gap: 4px; }
+      .copyright { padding-left: 5px; }
+    }
+    @media (max-width: 390px) {
+      .nav-item { width: 52px; font-size: 7px; }
+      .workspace { grid-template-columns: minmax(0,1fr) 60px; }
+      .feature { padding: 8px; }
+      .feature h3 { font-size: 9px; }
+      .languages { max-width: 100%; }
+      .footer { min-height: 78px; }
+      .copyright { max-width: 220px; }
+    }
+    @media (max-height: 620px) and (min-width: 681px) {
+      .app { grid-template-rows: 52px minmax(0,1fr) 64px; }
+      .stage { padding-top: 13px; padding-bottom: 13px; }
+      .home-layout { gap: 24px; }
+      .logo-word { font-size: 43px; }
+      h1 { font-size: 37px; margin: 10px 0; }
+      .features { margin-top: 14px; }
+      .feature { min-height: 120px; padding: 12px; }
+      .mock-content { padding: 15px; }
+      .mock-search { margin: 10px auto 8px; }
+      .mock-result { padding: 8px 10px; margin-top: 6px; }
+    }
+    @media (max-height: 620px) {
+      .rail { gap: 4px; }
+      .nav-item { min-height: 43px; padding: 4px 2px; }
+      .nav-item svg { width: 16px; height: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (max-width: 768px) {
+      html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+      .app { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow: visible; }
+      .topbar { min-height: 58px; height: auto; padding: 10px 14px; gap: 7px 12px; flex-wrap: wrap; }
+      .brand { flex: 1 1 100%; gap: 8px; font-size: 16px; }
+      .brand > span:last-child { min-width: 0; }
+      .top-note { flex-wrap: wrap; font-size: 14px; }
+      .workspace { min-height: 0; display: flex; flex-direction: column; }
+      .rail {
+        order: -1; flex-direction: row; justify-content: space-between; align-items: stretch; gap: 4px;
+        padding: 7px 8px; overflow-x: auto; border-left: 0; border-bottom: 1px solid var(--line);
+        background: rgba(8, 13, 26, .86);
+      }
+      .nav-item { width: auto; min-width: 56px; min-height: 54px; flex: 1 0 56px; padding: 6px 4px; gap: 4px; font-size: 14px; font-weight: 700; line-height: 1.15; }
+      .nav-item svg { width: 18px; height: 18px; flex: 0 0 auto; }
+      .stage { display: block; min-height: 0; padding: 20px 16px; overflow: visible; }
+      .view { width: 100%; max-height: none; overflow: visible; }
+      .home-layout, .page-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .logo-word { font-size: clamp(44px, 12vw, 58px); }
+      h1 { font-size: clamp(30px, 8vw, 40px); margin: 12px 0; }
+      h2 { font-size: clamp(28px, 7vw, 38px); margin: 10px 0; }
+      .lead { max-width: 680px; font-size: 17px; line-height: 1.55; margin-bottom: 14px; }
+      .actions { gap: 9px; }
+      .button { min-height: 44px; padding: 0 14px; font-size: 15px; }
+      .pill-row { gap: 7px; margin-top: 14px; }
+      .pill { font-size: 14px; padding: 6px 10px; }
+      .mock-wrap { display: grid; gap: 12px; }
+      .mockup { display: block; transform: none; }
+      .mock-content { padding: 17px; }
+      .chat-peek { position: static; width: auto; padding: 13px; }
+      .features { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 20px; }
+      .feature { min-height: 0; padding: 15px; }
+      .feature-icon { width: 34px; height: 34px; margin-bottom: 9px; }
+      .feature h3 { font-size: 17px; margin-bottom: 5px; }
+      .feature p { font-size: 17px; line-height: 1.5; }
+      .info-panel { padding: 17px; }
+      .info-panel h3 { font-size: 17px; }
+      .info-panel p { font-size: 17px; line-height: 1.5; }
+      .id-card { margin: 13px 0; padding: 12px; }
+      .steps { gap: 10px; margin-top: 14px; }
+      .step { font-size: 16px; }
+      .search-demo { padding: 17px; }
+      .search-field { margin: 13px 0; }
+      .search-field input { height: 44px; font-size: 14px; }
+      .search-response { font-size: 15px; }
+      .principle { padding: 17px; margin: 15px 0; font-size: 14px; line-height: 1.7; }
+      .github-card { padding: 13px; margin-bottom: 9px; }
+      .github-card strong { font-size: 17px; }
+      .github-card small { font-size: 17px; }
+      .footer { min-height: 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); gap: 8px; }
+      .languages { width: 100%; max-width: 620px; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      .language, .english { min-height: 40px; padding: 8px 10px; }
+      .footer-bottom { flex-direction: column; flex-wrap: nowrap; gap: 7px; font-size: 14px; }
+      .copyright { max-width: 620px; border-left: 0; padding-left: 0; line-height: 1.5; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Tishina — начало" data-i18n-aria-label="ariaHomeLink" data-home-link>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 8.5 12 4l7 4.5v7L12 20l-7-4.5v-7Z" stroke="currentColor" stroke-width="1.5"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Tishina <span style="color:#7889a9;font-weight:500">/ <span data-i18n="topSubtitle">Българско-славянски проект за дигитална поверителност</span></span></span>
+      </a>
+      <div class="top-note"><span class="status-dot"></span><span data-i18n="status">Отворен код • Без проследяване</span></div>
+    </header>
+
+    <div class="workspace">
+      <main class="stage">
+        <section class="view active" id="home" aria-labelledby="home-title">
+          <div class="home-layout">
+            <div class="home-copy">
+              <div class="logo-word" id="home-title" role="heading" aria-level="1" aria-label="Tishina"><span>T</span><span>i</span><span>s</span><span>h</span><span>i</span><span>n</span><span>a</span></div>
+              <div class="actions">
+                <button class="button" type="button" data-go="search"><span data-i18n="exploreSearch">Разгледай търсачката</span><span aria-hidden="true">→</span></button>
+                <button class="button secondary" type="button" data-go="chat"><span data-i18n="openChat">Отвори Bezglas Chat</span></button>
+              </div>
+              <div class="pill-row"><span class="pill" data-i18n="pillFree">Безплатно и с отворен код</span><span class="pill" data-i18n="pillNoAccounts">Без акаунти и реклами</span></div>
+            </div>
+            <div class="mock-wrap" aria-label="Интерактивен макет на Tishina с вграден чат" data-i18n-aria-label="ariaMockup">
+              <div class="mockup">
+                <div class="mock-top"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><div class="address">tishina.local / discover</div><span>•••</span></div>
+                <div class="mock-content">
+                  <div class="mock-nav">Tishina <span data-i18n="mockPrivate">ЛИЧНО ПРОСТРАНСТВО</span></div>
+                  <div class="mock-search"><span class="search-glyph">⌕</span><span data-i18n="mockSearch">Търси свободно в интернет...</span><span style="margin-left:auto">↵</span></div>
+                  <div class="mock-result"><div class="result-title" data-i18n="mockResult1Title">Твоето любопитство. Твоите правила.</div><div class="result-text" data-i18n="mockResult1Text">Резултати без реклами и профилиране. Търсенето ти остава твое.</div></div>
+                  <div class="mock-result"><div class="result-title" data-i18n="mockResult2Title">По-малко следи. Повече свобода.</div><div class="result-text" data-i18n="mockResult2Text">Изследвай мрежата, без да бъдеш превръщан в продукт.</div></div>
+                </div>
+              </div>
+              <div class="chat-peek"><div class="chat-head"><span>Bezglas Chat</span><small data-i18n="mockOnline">● директно свързан</small></div><div class="bubble" data-i18n="mockMessage">Здравей! Говорим само ние двамата.</div><div class="mock-input" data-i18n="mockType">Напиши лично съобщение…</div></div>
+            </div>
+          </div>
+          <div class="features">
+            <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3 data-i18n="feature1Title">Нула телеметрия</h3><p data-i18n="feature1Text">Без профилиране, скрито следене или излишно събиране на данни.</p></article>
+            <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4M8 10.8h5.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3 data-i18n="feature2Title">Търсачка без реклами</h3><p data-i18n="feature2Text">Ad-Free Search, създадена за полезни резултати, а не за проследяване.</p></article>
+            <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 18.5 4 20l.8-3.5A7.5 7.5 0 1 1 7 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3 data-i18n="feature3Title">Директен P2P чат</h3><p data-i18n="feature3Text">Bezglas Chat — шифрована връзка между устройства, без телефон и имейл.</p></article>
+          </div>
+        </section>
+
+        <section class="view" id="chat" aria-labelledby="chat-title">
+          <div class="page-grid">
+            <div>
+              <span class="eyebrow" data-i18n="chatEyebrow">Говорете без посредник</span>
+              <h2 class="gradient-text" id="chat-title" data-i18n="chatTitle">Bezglas Chat</h2>
+              <p class="lead" data-i18n="chatLead">Лични разговори с директна P2P връзка. Без централен чат сървър, телефонен номер или имейл адрес.</p>
+            </div>
+            <div class="info-panel">
+              <h3 data-i18n="chatPanelTitle">Твоят Peer ID е твоят адрес</h3>
+              <p data-i18n="chatPanelText">Сподели уникалния си идентификатор с човека, с когото искаш да се свържеш. Разговорът е между устройствата ви.</p>
+              <div class="id-card"><div class="avatar">T</div><div><strong data-i18n="youLabel">Ти</strong><small data-i18n="peerConnected">Личен Peer ID</small></div><code class="id-code">TSH-7K2…9Q</code></div>
+              <div class="steps"><div class="step"><span class="step-num">01</span><span data-i18n="chatStep1">Създай локален Peer ID — не е нужен акаунт.</span></div><div class="step"><span class="step-num">02</span><span data-i18n="chatStep2">Сподели го лично с доверения си контакт.</span></div><div class="step"><span class="step-num">03</span><span data-i18n="chatStep3">Свържете се директно и разговаряйте шифровано.</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="search" aria-labelledby="search-title">
+          <div class="page-grid">
+            <div>
+              <span class="eyebrow" data-i18n="searchEyebrow">Информация без наблюдение</span>
+              <h2 class="gradient-text" id="search-title" data-i18n="searchTitle">Търси свободно.</h2>
+              <p class="lead" data-i18n="searchLead">Търсачката на Tishina е замислена без реклами и без профилиране. Любопитството ти не е стока.</p>
+              <div class="pill-row"><span class="pill" data-i18n="searchPill1">Без реклами</span><span class="pill" data-i18n="searchPill2">Без профил</span><span class="pill" data-i18n="searchPill3">По-малко следи</span></div>
+            </div>
+            <div class="search-demo">
+              <span class="eyebrow" data-i18n="demoLabel">ВИЗУАЛЕН МАКЕТ</span>
+              <form class="search-field" id="search-form"><input id="search-input" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Какво искаш да откриеш?"><button class="button" type="submit"><span data-i18n="searchButton">Търси</span><span>↵</span></button></form>
+              <div class="search-response" id="search-response" aria-live="polite" data-i18n="searchDemoHint">Демонстрационен макет — търсенето не изпраща заявка.</div>
+              <div class="mock-result"><div class="result-title" data-i18n="searchResultTitle">Tishina — твоето лично пространство</div><div class="result-text" data-i18n="searchResultText">Независим проект за по-свободен и личен интернет.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="eyes" aria-labelledby="eyes-title">
+          <div class="page-grid">
+            <div>
+              <span class="eyebrow" data-i18n="eyesEyebrow">Нашата философия</span>
+              <h2 class="gradient-text" id="eyes-title" data-i18n="eyesTitle">Интернет без „5-тото око“.</h2>
+              <p class="lead" data-i18n="eyesLead">Личният живот не трябва да е привилегия. Той е основа за свободно мислене, търсене и общуване.</p>
+            </div>
+            <div>
+              <div class="principle" data-i18n="principle">Не е нужно да криеш нещо, за да заслужаваш личен живот. <strong>Данните ти принадлежат на теб.</strong></div>
+              <div class="info-panel"><h3 data-i18n="eyesPanelTitle">Дигитална автономия, не обещания</h3><p data-i18n="eyesPanelText">Tishina е отворен проект, който поставя прозрачността и контрола у потребителя. Разгледай кода, провери как работи и сподели какво можем да подобрим.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="community" aria-labelledby="community-title">
+          <div class="page-grid">
+            <div>
+              <span class="eyebrow" data-i18n="communityEyebrow">Отворен проект, обща посока</span>
+              <h2 class="gradient-text" id="community-title" data-i18n="communityTitle">Изградено открито.</h2>
+              <p class="lead" data-i18n="communityLead">Разгледай проекта, предложи подобрение или остави отзив в GitHub Discussions. Всяка конструктивна идея е добре дошла.</p>
+            </div>
+            <div>
+              <a class="github-card" href="https://github.com/tishina-os-project/Tishina-OS" target="_blank" rel="noopener noreferrer"><span class="github-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.2 3.23.91.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.24-5.11 5.51.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></span><span><strong data-i18n="githubRepo">Tishina-OS в GitHub</strong><small data-i18n="githubRepoSub">Изходен код и развитие на проекта</small></span><span class="arrow">↗</span></a>
+              <a class="github-card" href="https://github.com/tishina-os-project/Tishina-OS/discussions" target="_blank" rel="noopener noreferrer"><span class="github-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2 1-4.5A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 11h8M8 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><strong data-i18n="githubDiscussions">GitHub Discussions & отзиви</strong><small data-i18n="githubDiscussionsSub">Сподели мнение, въпрос или идея</small></span><span class="arrow">↗</span></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="rail" aria-label="Основна навигация" data-i18n-aria-label="ariaMainNav">
+        <button class="nav-item active" type="button" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none"><path d="m3.5 10 8.5-7 8.5 7v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="navHome">Начало</span></button>
+        <button class="nav-item" type="button" data-view="chat"><svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2 1-4.5A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 11h8M8 14h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="navChat">Bezglas Chat</span></button>
+        <button class="nav-item" type="button" data-view="search"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="navSearch">Търсачка</span></button>
+        <button class="nav-item" type="button" data-view="eyes"><svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="navEyes">На 4 очи</span></button>
+        <button class="nav-item" type="button" data-view="community"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.2 3.23.91.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.24-5.11 5.51.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span data-i18n="navCommunity">GitHub & Отзиви</span></button>
+      </nav>
+    </div>
+
+    <footer class="footer">
+      <nav class="languages" aria-label="Избор на език" data-i18n-aria-label="ariaLanguage">
+        <button class="language active" type="button" data-lang="bg">Български</button><button class="language" type="button" data-lang="ru">Русский</button><button class="language" type="button" data-lang="uk">Українська</button><button class="language" type="button" data-lang="sr">Српски</button><button class="language" type="button" data-lang="hr">Hrvatski</button><button class="language" type="button" data-lang="pl">Polski</button><button class="language" type="button" data-lang="cs">Čeština</button><button class="language" type="button" data-lang="sk">Slovenčina</button><button class="language" type="button" data-lang="sl">Slovenščina</button><button class="english" type="button" data-lang="en">English</button>
+      </nav>
+      <div class="footer-bottom"><span class="copyright" data-i18n="legal">Безплатен проект с отворен код и информационна цел, без комерсиални такси.</span></div>
+    </footer>
+  </div>
+  <script>
+    const dictionaries = {
+      bg: {
+        ariaHomeLink:"Tishina — начало",ariaMockup:"Интерактивен макет на Tishina с вграден чат",ariaMainNav:"Основна навигация",ariaLanguage:"Избор на език",
+        topSubtitle:"лично по замисъл",status:"Отворен код · без проследяване",exploreSearch:"Разгледай търсачката",openChat:"Отвори Bezglas Chat",pillFree:"Безплатно и с отворен код",pillNoAccounts:"Без акаунти и реклами",mockPrivate:"ЛИЧНО ПРОСТРАНСТВО",mockSearch:"Търси свободно в интернет...",mockResult1Title:"Твоето любопитство. Твоите правила.",mockResult1Text:"Резултати без реклами и профилиране. Търсенето ти остава твое.",mockResult2Title:"По-малко следи. Повече свобода.",mockResult2Text:"Изследвай мрежата, без да бъдеш превръщан в продукт.",mockOnline:"● директно свързан",mockMessage:"Здравей! Говорим само ние двамата.",mockType:"Напиши лично съобщение…",feature1Title:"Нула телеметрия",feature1Text:"Без профилиране, скрито следене или излишно събиране на данни.",feature2Title:"Търсачка без реклами",feature2Text:"Ad-Free Search, създадена за полезни резултати, а не за проследяване.",feature3Title:"Директен P2P чат",feature3Text:"Bezglas Chat — шифрована връзка между устройства, без телефон и имейл.",navHome:"Начало",navChat:"Bezglas Chat",navSearch:"Търсачка",navEyes:"На 4 очи",navCommunity:"GitHub & Отзиви",chatEyebrow:"Говорете без посредник",chatTitle:"Bezglas Chat",chatLead:"Лични разговори с директна P2P връзка. Без централен чат сървър, телефонен номер или имейл адрес.",chatPanelTitle:"Твоят Peer ID е твоят адрес",chatPanelText:"Сподели уникалния си идентификатор с човека, с когото искаш да се свържеш. Разговорът е между устройствата ви.",youLabel:"Ти",peerConnected:"Личен Peer ID",chatStep1:"Създай локален Peer ID — не е нужен акаунт.",chatStep2:"Сподели го лично с доверения си контакт.",chatStep3:"Свържете се директно и разговаряйте шифровано.",searchEyebrow:"Информация без наблюдение",searchTitle:"Търси свободно.",searchLead:"Търсачката на Tishina е замислена без реклами и без профилиране. Любопитството ти не е стока.",searchPill1:"Без реклами",searchPill2:"Без профил",searchPill3:"По-малко следи",demoLabel:"ВИЗУАЛЕН МАКЕТ",searchPlaceholder:"Какво искаш да откриеш?",searchButton:"Търси",searchDemoHint:"Демонстрационен макет — търсенето не изпраща заявка.",searchResultTitle:"Tishina — твоето лично пространство",searchResultText:"Независим проект за по-свободен и личен интернет.",eyesEyebrow:"Нашата философия",eyesTitle:"Интернет без „5-тото око“.",eyesLead:"Личният живот не трябва да е привилегия. Той е основа за свободно мислене, търсене и общуване.",principle:"Не е нужно да криеш нещо, за да заслужаваш личен живот. <strong>Данните ти принадлежат на теб.</strong>",eyesPanelTitle:"Дигитална автономия, не обещания",eyesPanelText:"Tishina е отворен проект, който поставя прозрачността и контрола у потребителя. Разгледай кода, провери как работи и сподели какво можем да подобрим.",communityEyebrow:"Отворен проект, обща посока",communityTitle:"Изградено открито.",communityLead:"Разгледай проекта, предложи подобрение или остави отзив в GitHub Discussions. Всяка конструктивна идея е добре дошла.",githubRepo:"Tishina-OS в GitHub",githubRepoSub:"Изходен код и развитие на проекта",githubDiscussions:"GitHub Discussions & отзиви",githubDiscussionsSub:"Сподели мнение, въпрос или идея",        legal:"Безплатен проект с отворен код и информационна цел, без комерсиални такси.",searchEmpty:"Въведи дума за търсене.",searchFeedback:"Това е визуален макет. Истинска заявка не е изпратена.",pageTitle:"Tishina — търси свободно, говори лично"
+      },
+      ru: {
+        ariaHomeLink:"Tishina — главная",ariaMockup:"Интерактивный макет Tishina со встроенным чатом",ariaMainNav:"Основная навигация",ariaLanguage:"Выбор языка",
+        topSubtitle:"приватность по замыслу",status:"Открытый код · без слежки",exploreSearch:"Открыть поиск",openChat:"Открыть Bezglas Chat",pillFree:"Бесплатный открытый проект",pillNoAccounts:"Без аккаунтов и рекламы",mockPrivate:"ЛИЧНОЕ ПРОСТРАНСТВО",mockSearch:"Ищи в интернете свободно...",mockResult1Title:"Твоё любопытство. Твои правила.",mockResult1Text:"Результаты без рекламы и профилирования. Твой поиск остаётся твоим.",mockResult2Title:"Меньше следов. Больше свободы.",mockResult2Text:"Исследуй сеть, не превращаясь в продукт.",mockOnline:"● прямое соединение",mockMessage:"Привет! Здесь только мы вдвоём.",mockType:"Напиши личное сообщение…",feature1Title:"Нулевая телеметрия",feature1Text:"Без профилирования, скрытого наблюдения и ненужного сбора данных.",feature2Title:"Поиск без рекламы",feature2Text:"Ad-Free Search для полезных результатов, а не слежки.",feature3Title:"Прямой P2P-чат",feature3Text:"Bezglas Chat — шифрованное соединение устройств без телефона и почты.",navHome:"Главная",navChat:"Bezglas Chat",navSearch:"Поиск",navEyes:"На 4 глаза",navCommunity:"GitHub и отзывы",chatEyebrow:"Общайтесь без посредников",chatTitle:"Bezglas Chat",chatLead:"Личные беседы по прямому P2P-соединению. Без центрального чат-сервера, номера телефона или электронной почты.",chatPanelTitle:"Твой Peer ID — твой адрес",chatPanelText:"Поделись уникальным идентификатором с человеком, с которым хочешь связаться. Разговор проходит между вашими устройствами.",youLabel:"Ты",peerConnected:"Личный Peer ID",chatStep1:"Создай локальный Peer ID — аккаунт не нужен.",chatStep2:"Лично поделись им с доверенным контактом.",chatStep3:"Соединитесь напрямую и общайтесь в шифрованном виде.",searchEyebrow:"Информация без наблюдения",searchTitle:"Ищи свободно.",searchLead:"Поиск Tishina задуман без рекламы и профилирования. Твоё любопытство не товар.",searchPill1:"Без рекламы",searchPill2:"Без профиля",searchPill3:"Меньше следов",demoLabel:"ВИЗУАЛЬНЫЙ МАКЕТ",searchPlaceholder:"Что ты хочешь найти?",searchButton:"Искать",searchDemoHint:"Демонстрационный макет — запрос не отправляется.",searchResultTitle:"Tishina — твоё личное пространство",searchResultText:"Независимый проект за более свободный и личный интернет.",eyesEyebrow:"Наша философия",eyesTitle:"Интернет без «5-го глаза».",eyesLead:"Частная жизнь не должна быть привилегией. Это основа свободного мышления, поиска и общения.",principle:"Не нужно ничего скрывать, чтобы заслуживать частную жизнь. <strong>Твои данные принадлежат тебе.</strong>",eyesPanelTitle:"Цифровая автономия, а не обещания",eyesPanelText:"Tishina — открытый проект, который ставит прозрачность и контроль в руки пользователя. Изучи код, проверь его работу и расскажи, что можно улучшить.",communityEyebrow:"Открытый проект, общее направление",communityTitle:"Создано открыто.",communityLead:"Изучи проект, предложи улучшение или оставь отзыв в GitHub Discussions. Конструктивным идеям всегда рады.",githubRepo:"Tishina-OS на GitHub",githubRepoSub:"Исходный код и развитие проекта",githubDiscussions:"GitHub Discussions и отзывы",githubDiscussionsSub:"Поделись мнением, вопросом или идеей",        legal:"Бесплатный проект с открытым кодом в информационных целях, без коммерческих сборов.",searchEmpty:"Введи слово для поиска.",searchFeedback:"Это визуальный макет. Реальный запрос не отправлен.",pageTitle:"Tishina — ищи свободно, общайся лично"
+      },
+      uk: {
+        ariaHomeLink:"Tishina — головна",ariaMockup:"Інтерактивний макет Tishina із вбудованим чатом",ariaMainNav:"Основна навігація",ariaLanguage:"Вибір мови",
+        topSubtitle:"приватність у задумі",status:"Відкритий код · без стеження",exploreSearch:"Переглянути пошук",openChat:"Відкрити Bezglas Chat",pillFree:"Безкоштовний відкритий проєкт",pillNoAccounts:"Без облікових записів і реклами",mockPrivate:"ОСОБИСТИЙ ПРОСТІР",mockSearch:"Вільно шукай в інтернеті...",mockResult1Title:"Твоя цікавість. Твої правила.",mockResult1Text:"Результати без реклами й профілювання. Твій пошук залишається твоїм.",mockResult2Title:"Менше слідів. Більше свободи.",mockResult2Text:"Досліджуй мережу, не перетворюючись на товар.",mockOnline:"● пряме з’єднання",mockMessage:"Привіт! Тут лише ми вдвох.",mockType:"Напиши приватне повідомлення…",feature1Title:"Нуль телеметрії",feature1Text:"Без профілювання, прихованого стеження чи зайвого збору даних.",feature2Title:"Пошук без реклами",feature2Text:"Ad-Free Search для корисних результатів, а не стеження.",feature3Title:"Прямий P2P-чат",feature3Text:"Bezglas Chat — зашифроване з’єднання пристроїв без телефону й пошти.",navHome:"Головна",navChat:"Bezglas Chat",navSearch:"Пошук",navEyes:"На 4 ока",navCommunity:"GitHub і відгуки",chatEyebrow:"Спілкуйтеся без посередників",chatTitle:"Bezglas Chat",chatLead:"Приватні розмови через пряме P2P-з’єднання. Без центрального чат-сервера, номера телефону чи електронної пошти.",chatPanelTitle:"Твій Peer ID — твоя адреса",chatPanelText:"Поділися унікальним ідентифікатором із людиною, з якою хочеш зв’язатися. Розмова відбувається між вашими пристроями.",youLabel:"Ти",peerConnected:"Особистий Peer ID",chatStep1:"Створи локальний Peer ID — обліковий запис не потрібен.",chatStep2:"Особисто поділися ним із довіреним контактом.",chatStep3:"З’єднайтеся напряму й спілкуйтеся зашифровано.",searchEyebrow:"Інформація без стеження",searchTitle:"Шукай вільно.",searchLead:"Пошук Tishina задуманий без реклами й профілювання. Твоя цікавість — не товар.",searchPill1:"Без реклами",searchPill2:"Без профілю",searchPill3:"Менше слідів",demoLabel:"ВІЗУАЛЬНИЙ МАКЕТ",searchPlaceholder:"Що ти хочеш знайти?",searchButton:"Шукати",searchDemoHint:"Демонстраційний макет — запит не надсилається.",searchResultTitle:"Tishina — твій особистий простір",searchResultText:"Незалежний проєкт за вільніший і приватніший інтернет.",eyesEyebrow:"Наша філософія",eyesTitle:"Інтернет без «5-го ока».",eyesLead:"Приватність не має бути привілеєм. Це основа вільного мислення, пошуку та спілкування.",principle:"Не потрібно нічого приховувати, щоб заслуговувати на приватність. <strong>Твої дані належать тобі.</strong>",eyesPanelTitle:"Цифрова автономія, а не обіцянки",eyesPanelText:"Tishina — відкритий проєкт, що дає користувачеві прозорість і контроль. Переглянь код, перевір його роботу та розкажи, що можна покращити.",communityEyebrow:"Відкритий проєкт, спільний напрям",communityTitle:"Створено відкрито.",communityLead:"Переглянь проєкт, запропонуй покращення або залиш відгук у GitHub Discussions. Конструктивним ідеям завжди раді.",githubRepo:"Tishina-OS на GitHub",githubRepoSub:"Вихідний код і розвиток проєкту",githubDiscussions:"GitHub Discussions і відгуки",githubDiscussionsSub:"Поділися думкою, запитанням чи ідеєю",        legal:"Безкоштовний проєкт із відкритим кодом для інформаційних цілей, без комерційних зборів.",searchEmpty:"Введи слово для пошуку.",searchFeedback:"Це візуальний макет. Реальний запит не надсилався.",pageTitle:"Tishina — шукай вільно, спілкуйся приватно"
+      },
+      sr: {
+        ariaHomeLink:"Tishina — početna",ariaMockup:"Interaktivni prikaz Tishina sajta sa ugrađenim četom",ariaMainNav:"Glavna navigacija",ariaLanguage:"Izbor jezika",
+        topSubtitle:"privatnost po zamisli",status:"Otvoreni kod · bez praćenja",exploreSearch:"Istraži pretragu",openChat:"Otvori Bezglas Chat",pillFree:"Besplatan projekat otvorenog koda",pillNoAccounts:"Bez naloga i oglasa",mockPrivate:"LIČNI PROSTOR",mockSearch:"Slobodno pretražuj internet...",mockResult1Title:"Tvoja radoznalost. Tvoja pravila.",mockResult1Text:"Rezultati bez oglasa i profilisanja. Tvoja pretraga ostaje tvoja.",mockResult2Title:"Manje tragova. Više slobode.",mockResult2Text:"Istražuj mrežu, a da ne postaneš proizvod.",mockOnline:"● direktno povezano",mockMessage:"Zdravo! Ovde smo samo nas dvoje.",mockType:"Napiši privatnu poruku…",feature1Title:"Nulta telemetrija",feature1Text:"Bez profilisanja, skrivenog praćenja ili nepotrebnog prikupljanja podataka.",feature2Title:"Pretraga bez oglasa",feature2Text:"Ad-Free Search za korisne rezultate, a ne praćenje.",feature3Title:"Direktni P2P čet",feature3Text:"Bezglas Chat — šifrovana veza uređaja, bez telefona i imejla.",navHome:"Početna",navChat:"Bezglas Chat",navSearch:"Pretraga",navEyes:"Na 4 oka",navCommunity:"GitHub i utisci",chatEyebrow:"Razgovarajte bez posrednika",chatTitle:"Bezglas Chat",chatLead:"Privatni razgovori putem direktne P2P veze. Bez centralnog čet servera, broja telefona ili imejl adrese.",chatPanelTitle:"Tvoj Peer ID je tvoja adresa",chatPanelText:"Podeli jedinstveni identifikator sa osobom sa kojom želiš da se povežeš. Razgovor se odvija između vaših uređaja.",youLabel:"Ti",peerConnected:"Lični Peer ID",chatStep1:"Napravi lokalni Peer ID — nalog nije potreban.",chatStep2:"Podeli ga privatno sa osobom od poverenja.",chatStep3:"Povežite se direktno i razgovarajte šifrovano.",searchEyebrow:"Informacije bez nadzora",searchTitle:"Traži slobodno.",searchLead:"Tishina pretraga je osmišljena bez oglasa i profilisanja. Tvoja radoznalost nije roba.",searchPill1:"Bez oglasa",searchPill2:"Bez profila",searchPill3:"Manje tragova",demoLabel:"VIZUELNI PRIKAZ",searchPlaceholder:"Šta želiš da pronađeš?",searchButton:"Traži",searchDemoHint:"Demonstracioni prikaz — upit se ne šalje.",searchResultTitle:"Tishina — tvoj lični prostor",searchResultText:"Nezavisan projekat za slobodniji i privatniji internet.",eyesEyebrow:"Naša filozofija",eyesTitle:"Internet bez „5. oka“.",eyesLead:"Privatnost ne treba da bude privilegija. Ona je osnova slobodnog mišljenja, pretrage i komunikacije.",principle:"Ne moraš ništa da kriješ da bi zaslužio privatnost. <strong>Tvoji podaci pripadaju tebi.</strong>",eyesPanelTitle:"Digitalna autonomija, ne obećanja",eyesPanelText:"Tishina je otvoren projekat koji korisniku daje transparentnost i kontrolu. Pogledaj kod, proveri kako radi i predloži šta možemo da unapredimo.",communityEyebrow:"Otvoren projekat, zajednički pravac",communityTitle:"Izgrađeno otvoreno.",communityLead:"Istraži projekat, predloži poboljšanje ili ostavi utisak u GitHub Discussions. Konstruktivne ideje su dobrodošle.",githubRepo:"Tishina-OS na GitHub-u",githubRepoSub:"Izvorni kod i razvoj projekta",githubDiscussions:"GitHub Discussions i utisci",githubDiscussionsSub:"Podeli mišljenje, pitanje ili ideju",        legal:"Besplatan projekat otvorenog koda u informativne svrhe, bez komercijalnih naknada.",searchEmpty:"Unesi pojam za pretragu.",searchFeedback:"Ovo je vizuelni prikaz. Pravi upit nije poslat.",pageTitle:"Tishina — traži slobodno, razgovaraj privatno"
+      },
+      hr: {
+        ariaHomeLink:"Tishina — početna",ariaMockup:"Interaktivni prikaz Tishine s ugrađenim chatom",ariaMainNav:"Glavna navigacija",ariaLanguage:"Odabir jezika",
+        topSubtitle:"privatnost po dizajnu",status:"Otvoreni kod · bez praćenja",exploreSearch:"Istraži pretraživanje",openChat:"Otvori Bezglas Chat",pillFree:"Besplatan projekt otvorenog koda",pillNoAccounts:"Bez računa i oglasa",mockPrivate:"OSOBNI PROSTOR",mockSearch:"Slobodno pretražuj internet...",mockResult1Title:"Tvoja znatiželja. Tvoja pravila.",mockResult1Text:"Rezultati bez oglasa i profiliranja. Tvoje pretraživanje ostaje tvoje.",mockResult2Title:"Manje tragova. Više slobode.",mockResult2Text:"Istražuj mrežu, a da ne postaneš proizvod.",mockOnline:"● izravno povezano",mockMessage:"Bok! Ovdje smo samo nas dvoje.",mockType:"Napiši privatnu poruku…",feature1Title:"Nulta telemetrija",feature1Text:"Bez profiliranja, skrivenog praćenja ili nepotrebnog prikupljanja podataka.",feature2Title:"Pretraživanje bez oglasa",feature2Text:"Ad-Free Search za korisne rezultate, a ne praćenje.",feature3Title:"Izravni P2P chat",feature3Text:"Bezglas Chat — šifrirana veza uređaja, bez telefona i e-pošte.",navHome:"Početna",navChat:"Bezglas Chat",navSearch:"Pretraživanje",navEyes:"Na 4 oka",navCommunity:"GitHub i osvrti",chatEyebrow:"Razgovarajte bez posrednika",chatTitle:"Bezglas Chat",chatLead:"Privatni razgovori putem izravne P2P veze. Bez središnjeg chat poslužitelja, telefonskog broja ili e-pošte.",chatPanelTitle:"Tvoj Peer ID je tvoja adresa",chatPanelText:"Podijeli jedinstveni identifikator s osobom s kojom se želiš povezati. Razgovor se odvija između vaših uređaja.",youLabel:"Ti",peerConnected:"Osobni Peer ID",chatStep1:"Izradi lokalni Peer ID — račun nije potreban.",chatStep2:"Podijeli ga privatno s osobom od povjerenja.",chatStep3:"Povežite se izravno i razgovarajte šifrirano.",searchEyebrow:"Informacije bez nadzora",searchTitle:"Pretražuj slobodno.",searchLead:"Tishina pretraživanje osmišljeno je bez oglasa i profiliranja. Tvoja znatiželja nije roba.",searchPill1:"Bez oglasa",searchPill2:"Bez profila",searchPill3:"Manje tragova",demoLabel:"VIZUALNI PRIKAZ",searchPlaceholder:"Što želiš pronaći?",searchButton:"Traži",searchDemoHint:"Demonstracijski prikaz — upit se ne šalje.",searchResultTitle:"Tishina — tvoj osobni prostor",searchResultText:"Neovisan projekt za slobodniji i privatniji internet.",eyesEyebrow:"Naša filozofija",eyesTitle:"Internet bez „5. oka“.",eyesLead:"Privatnost ne bi trebala biti povlastica. Ona je temelj slobodnog razmišljanja, pretraživanja i komunikacije.",principle:"Ne moraš ništa skrivati da bi zaslužio privatnost. <strong>Tvoji podaci pripadaju tebi.</strong>",eyesPanelTitle:"Digitalna autonomija, ne obećanja",eyesPanelText:"Tishina je otvoreni projekt koji korisniku daje transparentnost i kontrolu. Pogledaj kod, provjeri kako radi i predloži što možemo poboljšati.",communityEyebrow:"Otvoreni projekt, zajednički smjer",communityTitle:"Izgrađeno otvoreno.",communityLead:"Istraži projekt, predloži poboljšanje ili ostavi osvrt u GitHub Discussions. Konstruktivne ideje su dobrodošle.",githubRepo:"Tishina-OS na GitHubu",githubRepoSub:"Izvorni kod i razvoj projekta",githubDiscussions:"GitHub Discussions i osvrti",githubDiscussionsSub:"Podijeli mišljenje, pitanje ili ideju",        legal:"Besplatan projekt otvorenog koda u informativne svrhe, bez komercijalnih naknada.",searchEmpty:"Upiši pojam za pretraživanje.",searchFeedback:"Ovo je vizualni prikaz. Stvarni upit nije poslan.",pageTitle:"Tishina — pretražuj slobodno, razgovaraj privatno"
+      },
+      pl: {
+        ariaHomeLink:"Tishina — strona główna",ariaMockup:"Interaktywny makietowy widok Tishina z wbudowanym czatem",ariaMainNav:"Nawigacja główna",ariaLanguage:"Wybór języka",
+        topSubtitle:"prywatność z założenia",status:"Otwarty kod · bez śledzenia",exploreSearch:"Poznaj wyszukiwarkę",openChat:"Otwórz Bezglas Chat",pillFree:"Bezpłatny projekt open source",pillNoAccounts:"Bez kont i reklam",mockPrivate:"PRYWATNA PRZESTRZEŃ",mockSearch:"Szukaj swobodnie w internecie...",mockResult1Title:"Twoja ciekawość. Twoje zasady.",mockResult1Text:"Wyniki bez reklam i profilowania. Twoje wyszukiwanie pozostaje Twoje.",mockResult2Title:"Mniej śladów. Więcej wolności.",mockResult2Text:"Odkrywaj sieć, nie stając się produktem.",mockOnline:"● połączono bezpośrednio",mockMessage:"Cześć! Jesteśmy tu tylko we dwoje.",mockType:"Napisz prywatną wiadomość…",feature1Title:"Zero telemetrii",feature1Text:"Bez profilowania, ukrytego śledzenia i zbędnego zbierania danych.",feature2Title:"Wyszukiwarka bez reklam",feature2Text:"Ad-Free Search dla trafnych wyników, a nie śledzenia.",feature3Title:"Bezpośredni czat P2P",feature3Text:"Bezglas Chat — szyfrowane połączenie urządzeń bez telefonu i e-maila.",navHome:"Start",navChat:"Bezglas Chat",navSearch:"Wyszukiwarka",navEyes:"Na 4 oczy",navCommunity:"GitHub i opinie",chatEyebrow:"Rozmawiaj bez pośredników",chatTitle:"Bezglas Chat",chatLead:"Prywatne rozmowy przez bezpośrednie połączenie P2P. Bez centralnego serwera czatu, numeru telefonu ani adresu e-mail.",chatPanelTitle:"Twój Peer ID to Twój adres",chatPanelText:"Udostępnij unikalny identyfikator osobie, z którą chcesz się połączyć. Rozmowa odbywa się między waszymi urządzeniami.",youLabel:"Ty",peerConnected:"Prywatny Peer ID",chatStep1:"Utwórz lokalny Peer ID — konto nie jest potrzebne.",chatStep2:"Udostępnij go prywatnie zaufanej osobie.",chatStep3:"Połączcie się bezpośrednio i rozmawiajcie szyfrowanym kanałem.",searchEyebrow:"Informacje bez nadzoru",searchTitle:"Szukaj swobodnie.",searchLead:"Wyszukiwarka Tishina powstaje bez reklam i profilowania. Twoja ciekawość nie jest towarem.",searchPill1:"Bez reklam",searchPill2:"Bez profilu",searchPill3:"Mniej śladów",demoLabel:"MAKIETA WIZUALNA",searchPlaceholder:"Czego chcesz się dowiedzieć?",searchButton:"Szukaj",searchDemoHint:"Makieta demonstracyjna — zapytanie nie jest wysyłane.",searchResultTitle:"Tishina — Twoja prywatna przestrzeń",searchResultText:"Niezależny projekt na rzecz swobodniejszego i prywatnego internetu.",eyesEyebrow:"Nasza filozofia",eyesTitle:"Internet bez „5. oka”.",eyesLead:"Prywatność nie powinna być przywilejem. To podstawa swobodnego myślenia, szukania i komunikacji.",principle:"Nie musisz niczego ukrywać, by zasługiwać na prywatność. <strong>Twoje dane należą do Ciebie.</strong>",eyesPanelTitle:"Cyfrowa autonomia, nie obietnice",eyesPanelText:"Tishina to otwarty projekt, który daje użytkownikowi przejrzystość i kontrolę. Zobacz kod, sprawdź jego działanie i podpowiedz, co możemy ulepszyć.",communityEyebrow:"Otwarty projekt, wspólny kierunek",communityTitle:"Tworzone otwarcie.",communityLead:"Poznaj projekt, zaproponuj ulepszenie lub zostaw opinię w GitHub Discussions. Każda konstruktywna sugestia jest mile widziana.",githubRepo:"Tishina-OS na GitHubie",githubRepoSub:"Kod źródłowy i rozwój projektu",githubDiscussions:"GitHub Discussions i opinie",githubDiscussionsSub:"Podziel się opinią, pytaniem lub pomysłem",        legal:"Bezpłatny projekt open source w celach informacyjnych, bez opłat komercyjnych.",searchEmpty:"Wpisz wyszukiwane hasło.",searchFeedback:"To makieta wizualna. Prawdziwe zapytanie nie zostało wysłane.",pageTitle:"Tishina — szukaj swobodnie, rozmawiaj prywatnie"
+      },
+      cs: {
+        ariaHomeLink:"Tishina — domů",ariaMockup:"Interaktivní maketa Tishina s vestavěným chatem",ariaMainNav:"Hlavní navigace",ariaLanguage:"Výběr jazyka",
+        topSubtitle:"soukromí už v návrhu",status:"Otevřený kód · bez sledování",exploreSearch:"Prozkoumat vyhledávání",openChat:"Otevřít Bezglas Chat",pillFree:"Bezplatný projekt s otevřeným kódem",pillNoAccounts:"Bez účtů a reklam",mockPrivate:"SOUKROMÝ PROSTOR",mockSearch:"Hledej na internetu svobodně...",mockResult1Title:"Tvoje zvědavost. Tvoje pravidla.",mockResult1Text:"Výsledky bez reklam a profilování. Tvé hledání zůstává tvoje.",mockResult2Title:"Méně stop. Více svobody.",mockResult2Text:"Prozkoumávej síť, aniž by ses stal produktem.",mockOnline:"● přímé spojení",mockMessage:"Ahoj! Jsme tu jen my dva.",mockType:"Napiš soukromou zprávu…",feature1Title:"Nulová telemetrie",feature1Text:"Bez profilování, skrytého sledování a zbytečného sběru dat.",feature2Title:"Vyhledávání bez reklam",feature2Text:"Ad-Free Search pro užitečné výsledky, ne pro sledování.",feature3Title:"Přímý P2P chat",feature3Text:"Bezglas Chat — šifrované spojení zařízení bez telefonu a e-mailu.",navHome:"Domů",navChat:"Bezglas Chat",navSearch:"Vyhledávání",navEyes:"Na 4 oči",navCommunity:"GitHub a recenze",chatEyebrow:"Mluvte bez prostředníků",chatTitle:"Bezglas Chat",chatLead:"Soukromé rozhovory přes přímé P2P spojení. Bez centrálního chatovacího serveru, telefonního čísla či e-mailu.",chatPanelTitle:"Tvůj Peer ID je tvá adresa",chatPanelText:"Sdílej jedinečný identifikátor s člověkem, se kterým se chceš spojit. Rozhovor probíhá mezi vašimi zařízeními.",youLabel:"Ty",peerConnected:"Soukromý Peer ID",chatStep1:"Vytvoř místní Peer ID — účet není potřeba.",chatStep2:"Soukromě ho sdílej s důvěryhodným kontaktem.",chatStep3:"Spojte se přímo a komunikujte šifrovaně.",searchEyebrow:"Informace bez dohledu",searchTitle:"Hledej svobodně.",searchLead:"Vyhledávání Tishina je navrženo bez reklam a profilování. Tvá zvědavost není zboží.",searchPill1:"Bez reklam",searchPill2:"Bez profilu",searchPill3:"Méně stop",demoLabel:"VIZUÁLNÍ UKÁZKA",searchPlaceholder:"Co chceš najít?",searchButton:"Hledat",searchDemoHint:"Ukázkový maketový režim — dotaz se neodesílá.",searchResultTitle:"Tishina — tvůj soukromý prostor",searchResultText:"Nezávislý projekt pro svobodnější a soukromější internet.",eyesEyebrow:"Naše filozofie",eyesTitle:"Internet bez „5. oka“.",eyesLead:"Soukromí by nemělo být výsadou. Je základem svobodného myšlení, hledání a komunikace.",principle:"Nemusíš nic skrývat, abys měl nárok na soukromí. <strong>Tvoje data patří tobě.</strong>",eyesPanelTitle:"Digitální autonomie, ne sliby",eyesPanelText:"Tishina je otevřený projekt, který dává uživateli transparentnost a kontrolu. Prohlédni si kód, ověř jeho fungování a navrhni, co zlepšit.",communityEyebrow:"Otevřený projekt, společný směr",communityTitle:"Vyvíjeno otevřeně.",communityLead:"Prozkoumej projekt, navrhni vylepšení nebo zanech recenzi v GitHub Discussions. Konstruktivní nápady vítáme.",githubRepo:"Tishina-OS na GitHubu",githubRepoSub:"Zdrojový kód a vývoj projektu",githubDiscussions:"GitHub Discussions a recenze",githubDiscussionsSub:"Poděl se o názor, otázku či nápad",        legal:"Bezplatný projekt s otevřeným kódem pro informační účely, bez komerčních poplatků.",searchEmpty:"Zadej hledaný výraz.",searchFeedback:"Jde o vizuální ukázku. Skutečný dotaz nebyl odeslán.",pageTitle:"Tishina — hledej svobodně, komunikuj soukromě"
+      },
+      sk: {
+        ariaHomeLink:"Tishina — domov",ariaMockup:"Interaktívna maketa Tishina so vstavaným chatom",ariaMainNav:"Hlavná navigácia",ariaLanguage:"Výber jazyka",
+        topSubtitle:"súkromie už v návrhu",status:"Otvorený kód · bez sledovania",exploreSearch:"Preskúmať vyhľadávanie",openChat:"Otvoriť Bezglas Chat",pillFree:"Bezplatný projekt s otvoreným kódom",pillNoAccounts:"Bez účtov a reklám",mockPrivate:"SÚKROMNÝ PRIESTOR",mockSearch:"Hľadaj na internete slobodne...",mockResult1Title:"Tvoja zvedavosť. Tvoje pravidlá.",mockResult1Text:"Výsledky bez reklám a profilovania. Tvoje hľadanie zostáva tvoje.",mockResult2Title:"Menej stôp. Viac slobody.",mockResult2Text:"Skúmaj sieť bez toho, aby si sa stal produktom.",mockOnline:"● priame spojenie",mockMessage:"Ahoj! Sme tu len my dvaja.",mockType:"Napíš súkromnú správu…",feature1Title:"Nulová telemetria",feature1Text:"Bez profilovania, skrytého sledovania a zbytočného zhromažďovania údajov.",feature2Title:"Vyhľadávanie bez reklám",feature2Text:"Ad-Free Search na užitočné výsledky, nie na sledovanie.",feature3Title:"Priamy P2P chat",feature3Text:"Bezglas Chat — šifrované spojenie zariadení bez telefónu a e-mailu.",navHome:"Domov",navChat:"Bezglas Chat",navSearch:"Vyhľadávanie",navEyes:"Na 4 oči",navCommunity:"GitHub a recenzie",chatEyebrow:"Rozprávajte sa bez sprostredkovateľov",chatTitle:"Bezglas Chat",chatLead:"Súkromné rozhovory cez priame P2P spojenie. Bez centrálneho chatovacieho servera, telefónneho čísla alebo e-mailu.",chatPanelTitle:"Tvoje Peer ID je tvoja adresa",chatPanelText:"Zdieľaj jedinečný identifikátor s človekom, s ktorým sa chceš spojiť. Rozhovor prebieha medzi vašimi zariadeniami.",youLabel:"Ty",peerConnected:"Súkromné Peer ID",chatStep1:"Vytvor lokálne Peer ID — účet nie je potrebný.",chatStep2:"Súkromne ho zdieľaj s dôveryhodným kontaktom.",chatStep3:"Spojte sa priamo a komunikujte šifrovane.",searchEyebrow:"Informácie bez dohľadu",searchTitle:"Hľadaj slobodne.",searchLead:"Vyhľadávanie Tishina je navrhnuté bez reklám a profilovania. Tvoja zvedavosť nie je tovar.",searchPill1:"Bez reklám",searchPill2:"Bez profilu",searchPill3:"Menej stôp",demoLabel:"VIZUÁLNA UKÁŽKA",searchPlaceholder:"Čo chceš nájsť?",searchButton:"Hľadať",searchDemoHint:"Ukážkový maketový režim — dopyt sa neodosiela.",searchResultTitle:"Tishina — tvoj súkromný priestor",searchResultText:"Nezávislý projekt za slobodnejší a súkromnejší internet.",eyesEyebrow:"Naša filozofia",eyesTitle:"Internet bez „5. oka“.",eyesLead:"Súkromie by nemalo byť výsadou. Je základom slobodného myslenia, hľadania a komunikácie.",principle:"Nemusíš nič skrývať, aby si si zaslúžil súkromie. <strong>Tvoje údaje patria tebe.</strong>",eyesPanelTitle:"Digitálna autonómia, nie sľuby",eyesPanelText:"Tishina je otvorený projekt, ktorý dáva používateľovi transparentnosť a kontrolu. Pozri si kód, over jeho fungovanie a navrhni, čo zlepšiť.",communityEyebrow:"Otvorený projekt, spoločný smer",communityTitle:"Vyvíjané otvorene.",communityLead:"Preskúmaj projekt, navrhni zlepšenie alebo zanechaj recenziu v GitHub Discussions. Konštruktívne nápady vítame.",githubRepo:"Tishina-OS na GitHube",githubRepoSub:"Zdrojový kód a vývoj projektu",githubDiscussions:"GitHub Discussions a recenzie",githubDiscussionsSub:"Podeľ sa o názor, otázku či nápad",        legal:"Bezplatný projekt s otvoreným kódom na informačné účely, bez komerčných poplatkov.",searchEmpty:"Zadaj hľadaný výraz.",searchFeedback:"Toto je vizuálna ukážka. Skutočný dopyt sa neodoslal.",pageTitle:"Tishina — hľadaj slobodne, komunikuj súkromne"
+      },
+      sl: {
+        ariaHomeLink:"Tishina — domov",ariaMockup:"Interaktivni prikaz Tishine z vgrajenim klepetom",ariaMainNav:"Glavna navigacija",ariaLanguage:"Izbira jezika",
+        topSubtitle:"zasebnost po zasnovi",status:"Odprta koda · brez sledenja",exploreSearch:"Razišči iskanje",openChat:"Odpri Bezglas Chat",pillFree:"Brezplačen odprtokodni projekt",pillNoAccounts:"Brez računov in oglasov",mockPrivate:"ZASEBNI PROSTOR",mockSearch:"Svobodno išči po internetu...",mockResult1Title:"Tvoja radovednost. Tvoja pravila.",mockResult1Text:"Rezultati brez oglasov in profiliranja. Tvoje iskanje ostane tvoje.",mockResult2Title:"Manj sledi. Več svobode.",mockResult2Text:"Raziskuj omrežje, ne da bi postal izdelek.",mockOnline:"● neposredno povezan",mockMessage:"Živjo! Tukaj sva samo midva.",mockType:"Napiši zasebno sporočilo…",feature1Title:"Nič telemetrije",feature1Text:"Brez profiliranja, skritega sledenja ali nepotrebnega zbiranja podatkov.",feature2Title:"Iskanje brez oglasov",feature2Text:"Ad-Free Search za uporabne rezultate, ne za sledenje.",feature3Title:"Neposredni P2P klepet",feature3Text:"Bezglas Chat — šifrirana povezava naprav brez telefona in e-pošte.",navHome:"Domov",navChat:"Bezglas Chat",navSearch:"Iskanje",navEyes:"Na 4 oči",navCommunity:"GitHub in odzivi",chatEyebrow:"Pogovarjajta se brez posrednikov",chatTitle:"Bezglas Chat",chatLead:"Zasebni pogovori prek neposredne povezave P2P. Brez osrednjega strežnika za klepet, telefonske številke ali e-poštnega naslova.",chatPanelTitle:"Tvoj Peer ID je tvoj naslov",chatPanelText:"Svojo enolično oznako deli z osebo, s katero se želiš povezati. Pogovor poteka med vajinima napravama.",youLabel:"Ti",peerConnected:"Zasebni Peer ID",chatStep1:"Ustvari lokalni Peer ID — račun ni potreben.",chatStep2:"Zasebno ga deli z zaupanja vrednim stikom.",chatStep3:"Povežita se neposredno in komunicirajta šifrirano.",searchEyebrow:"Informacije brez nadzora",searchTitle:"Išči svobodno.",searchLead:"Iskalnik Tishina je zasnovan brez oglasov in profiliranja. Tvoja radovednost ni blago.",searchPill1:"Brez oglasov",searchPill2:"Brez profila",searchPill3:"Manj sledi",demoLabel:"VIZUALNI PRIKAZ",searchPlaceholder:"Kaj želiš najti?",searchButton:"Išči",searchDemoHint:"Predstavitveni prikaz — poizvedba ni poslana.",searchResultTitle:"Tishina — tvoj zasebni prostor",searchResultText:"Neodvisen projekt za svobodnejši in zasebnejši internet.",eyesEyebrow:"Naša filozofija",eyesTitle:"Internet brez »5. očesa«.",eyesLead:"Zasebnost ne bi smela biti privilegij. Je temelj svobodnega mišljenja, iskanja in sporazumevanja.",principle:"Ničesar ti ni treba skrivati, da si zaslužiš zasebnost. <strong>Tvoji podatki pripadajo tebi.</strong>",eyesPanelTitle:"Digitalna avtonomija, ne obljube",eyesPanelText:"Tishina je odprt projekt, ki uporabniku zagotavlja preglednost in nadzor. Oglej si kodo, preveri delovanje in predlagaj izboljšave.",communityEyebrow:"Odprt projekt, skupna smer",communityTitle:"Ustvarjeno odprto.",communityLead:"Razišči projekt, predlagaj izboljšavo ali pusti odziv v GitHub Discussions. Konstruktivne zamisli so dobrodošle.",githubRepo:"Tishina-OS na GitHubu",githubRepoSub:"Izvorna koda in razvoj projekta",githubDiscussions:"GitHub Discussions in odzivi",githubDiscussionsSub:"Deli mnenje, vprašanje ali zamisel",        legal:"Brezplačen odprtokodni projekt za informativne namene, brez komercialnih pristojbin.",searchEmpty:"Vnesi iskani pojem.",searchFeedback:"To je vizualni prikaz. Prava poizvedba ni bila poslana.",pageTitle:"Tishina — išči svobodno, komuniciraj zasebno"
+      },
+      en: {
+        ariaHomeLink:"Tishina — home",ariaMockup:"Interactive mockup of Tishina with built-in chat",ariaMainNav:"Main navigation",ariaLanguage:"Language selection",
+        topSubtitle:"private by design",status:"Open source · no tracking",exploreSearch:"Explore search",openChat:"Open Bezglas Chat",pillFree:"Free and open source",pillNoAccounts:"No accounts or ads",mockPrivate:"PRIVATE SPACE",mockSearch:"Search the internet freely...",mockResult1Title:"Your curiosity. Your rules.",mockResult1Text:"Results without ads or profiling. Your search stays yours.",mockResult2Title:"Fewer traces. More freedom.",mockResult2Text:"Explore the web without becoming the product.",mockOnline:"● connected directly",mockMessage:"Hello! It's just the two of us here.",mockType:"Write a private message…",feature1Title:"Zero telemetry",feature1Text:"No profiling, hidden tracking, or unnecessary data collection.",feature2Title:"Ad-free search",feature2Text:"Ad-Free Search, designed for useful results instead of tracking.",feature3Title:"Direct P2P chat",feature3Text:"Bezglas Chat — encrypted device-to-device connection, with no phone or email.",navHome:"Home",navChat:"Bezglas Chat",navSearch:"Search",navEyes:"Four eyes",navCommunity:"GitHub & Feedback",chatEyebrow:"Talk without a middleman",chatTitle:"Bezglas Chat",chatLead:"Private conversations over a direct P2P connection. No central chat server, phone number, or email address.",chatPanelTitle:"Your Peer ID is your address",chatPanelText:"Share your unique identifier with the person you want to reach. The conversation happens between your devices.",youLabel:"You",peerConnected:"Private Peer ID",chatStep1:"Create a local Peer ID — no account required.",chatStep2:"Share it privately with a trusted contact.",chatStep3:"Connect directly and communicate with encryption.",searchEyebrow:"Information without surveillance",searchTitle:"Search freely.",searchLead:"Tishina Search is designed without ads or profiling. Your curiosity is not a commodity.",searchPill1:"No ads",searchPill2:"No profile",searchPill3:"Fewer traces",demoLabel:"VISUAL MOCKUP",searchPlaceholder:"What would you like to find?",searchButton:"Search",searchDemoHint:"Demonstration mockup — no search request is sent.",searchResultTitle:"Tishina — your private space",searchResultText:"An independent project for a freer, more private internet.",eyesEyebrow:"Our philosophy",eyesTitle:"An internet without the “5th eye.”",eyesLead:"Privacy should not be a privilege. It is the foundation for free thought, search, and communication.",principle:"You don't have to hide anything to deserve privacy. <strong>Your data belongs to you.</strong>",eyesPanelTitle:"Digital autonomy, not promises",eyesPanelText:"Tishina is an open project that puts transparency and control in users' hands. Explore the code, see how it works, and tell us what we can improve.",communityEyebrow:"An open project, a shared direction",communityTitle:"Built in the open.",communityLead:"Explore the project, suggest an improvement, or leave feedback in GitHub Discussions. Constructive ideas are always welcome.",githubRepo:"Tishina-OS on GitHub",githubRepoSub:"Source code and project development",githubDiscussions:"GitHub Discussions & feedback",githubDiscussionsSub:"Share a thought, question, or idea",        legal:"Free open-source project for informational purposes, with no commercial fees.",searchEmpty:"Enter a search term.",searchFeedback:"This is a visual mockup. No real search request was sent.",pageTitle:"Tishina — search freely, communicate privately"
+      }
+    };
+
+    const updatedCopy = {
+      bg: {
+        topSubtitle:"Българско-славянски проект за дигитална поверителност",status:"Отворен код • Без проследяване",
+        feature1Title:"Без телеметрия",feature1Text:"Без профилиране и скрито следене — данните ти не се превръщат в рекламен профил.",
+        feature2Title:"Търсачка без реклами",feature2Text:"Търси без платени реклами, проследяващи бисквитки и запазена история.",
+        feature3Title:"Директен криптиран чат",feature3Text:"Bezglas Chat свързва устройствата директно — без централен сървър, телефон или имейл.",
+        
+        chatEyebrow:"Личен разговор, без посредници",
+        chatLead:"При стартиране чатът създава уникален ключ (Peer ID), който остава само на твоето устройство. Свързва те директно с устройството на събеседника — без междинен сървър, регистрация или запис на разговорите.",
+        chatPanelTitle:"Личен ключ, създаден на твоето устройство",
+        chatPanelText:"Peer ID е уникален ключ, който се създава на твоето устройство. Сподели го с човека, с когото искаш да говориш. Чатът е подходящ за всеки — включително адвокати и журналисти, за които поверителността е особено важна.",
+        chatStep1:"При стартиране се създава уникален Peer ID на устройството ти.",
+        chatStep2:"Свържи се директно с отсрещния човек — устройство с устройство.",
+        chatStep3:"Разговорът е криптиран; няма централен сървър или запис.",
+        searchLead:"Търсачката не показва платени реклами, не използва проследяващи бисквитки и не събира историята на търсенията. Когато затвориш прозореца, следите от сесията изчезват.",
+        eyesTitle:"Разговор на четири очи — без „петото око“.",
+        eyesLead:"Мрежата не бива да се превръща в наблюдател. Tishina защитава правото ти на лични граници и разговор без алгоритми, които четат думите ти и изграждат профил от тях.",
+        principle:"Четири очи — това си ти и човекът срещу теб. <strong>Петото око няма място във вашия разговор.</strong>",
+        eyesPanelTitle:"Лични граници и в интернет",
+        eyesPanelText:"Свободата да търсиш и говориш включва право да не бъдеш профилиран. Идеята е проста: без алгоритми, които анализират думите ти и правят изводи за теб. Кодът е отворен за преглед.",
+        communityLead:"Разгледай изходния код на Tishina-OS в GitHub или отвори Discussions, за да споделиш мнение, въпрос или предложение. Проектът е безплатен и с отворен код — без плащания и дарения.",
+        githubDiscussions:"GitHub Discussions — отзиви и мнения",
+        legal:"Безплатен проект с отворен код и информационна цел, без комерсиални такси.",
+        pageTitle:"Tishina — дигитална поверителност и свободен разговор"
+      },
+      ru: {
+        topSubtitle:"Болгарско-славянский проект о цифровой приватности",status:"Открытый код • Без слежки",
+        feature1Title:"Без телеметрии",feature1Text:"Без профилирования и скрытой слежки — твои данные не превращаются в рекламный профиль.",
+        feature2Title:"Поиск без рекламы",feature2Text:"Без платных объявлений, отслеживающих cookie и сохранения истории поиска.",
+        feature3Title:"Прямой зашифрованный чат",feature3Text:"Bezglas Chat соединяет устройства напрямую — без центрального сервера, телефона и почты.",
+        
+        chatEyebrow:"Личный разговор без посредников",
+        chatLead:"При запуске чат создаёт уникальный ключ (Peer ID), который хранится только на твоём устройстве. Он напрямую соединяет тебя с устройством собеседника — без промежуточного сервера, регистрации и записи разговоров.",
+        chatPanelTitle:"Личный ключ создаётся на твоём устройстве",
+        chatPanelText:"Peer ID — уникальный ключ, который создаётся на твоём устройстве. Поделись им с собеседником. Чат подойдёт каждому, в том числе адвокатам и журналистам, для которых конфиденциальность особенно важна.",
+        chatStep1:"При запуске на твоём устройстве создаётся уникальный Peer ID.",
+        chatStep2:"Подключись напрямую к собеседнику — устройство к устройству.",
+        chatStep3:"Разговор зашифрован; центрального сервера и записи нет.",
+        searchLead:"В поиске нет платной рекламы и отслеживающих файлов cookie; история запросов не собирается. Закроешь окно — следы сеанса исчезнут.",
+        eyesTitle:"Беседа с глазу на глаз — без «пятого глаза».",
+        eyesLead:"Интернет не должен быть наблюдателем. Tishina отстаивает право на личные границы и общение без алгоритмов, которые читают твои слова и составляют по ним профиль.",
+        principle:"Разговор с глазу на глаз — это ты и твой собеседник. <strong>«Пятому глазу» здесь не место.</strong>",
+        eyesPanelTitle:"Личные границы важны и в интернете",
+        eyesPanelText:"Свободно искать и общаться — значит иметь право не становиться объектом профилирования. Никаких алгоритмов, которые анализируют твои слова и делают о тебе выводы. Код проекта открыт для проверки.",
+        communityLead:"Изучи исходный код Tishina-OS на GitHub или открой Discussions, чтобы поделиться мнением, задать вопрос или предложить идею. Проект бесплатный и открытый — без платежей и пожертвований.",
+        githubDiscussions:"GitHub Discussions — отзывы и мнения",
+        legal:"Бесплатный проект с открытым кодом в информационных целях, без коммерческих сборов.",
+        pageTitle:"Tishina — цифровая приватность и свободное общение"
+      },
+      uk: {
+        topSubtitle:"Болгарсько-слов’янський проєкт цифрової приватності",status:"Відкритий код • Без стеження",
+        feature1Title:"Без телеметрії",feature1Text:"Без профілювання та прихованого стеження — твої дані не стають рекламним профілем.",
+        feature2Title:"Пошук без реклами",feature2Text:"Без платної реклами, файлів cookie для стеження та збереження історії пошуку.",
+        feature3Title:"Прямий зашифрований чат",feature3Text:"Bezglas Chat з’єднує пристрої напряму — без центрального сервера, телефону чи пошти.",
+        
+        chatEyebrow:"Особиста розмова без посередників",
+        chatLead:"Після запуску чат створює унікальний ключ (Peer ID), який зберігається лише на твоєму пристрої. Він напряму з’єднує тебе з пристроєм співрозмовника — без проміжного сервера, реєстрації та запису розмов.",
+        chatPanelTitle:"Особистий ключ створюється на твоєму пристрої",
+        chatPanelText:"Peer ID — унікальний ключ, створений на твоєму пристрої. Поділися ним зі співрозмовником. Чат підійде кожному, зокрема адвокатам і журналістам, для яких конфіденційність особливо важлива.",
+        chatStep1:"Після запуску на твоєму пристрої створюється унікальний Peer ID.",
+        chatStep2:"З’єднайся зі співрозмовником напряму — пристрій до пристрою.",
+        chatStep3:"Розмову зашифровано; центрального сервера й запису немає.",
+        searchLead:"У пошуку немає платної реклами чи файлів cookie для стеження; історія запитів не збирається. Закрий вікно — сліди сеансу зникнуть.",
+        eyesTitle:"Розмова віч-на-віч — без «п’ятого ока».",
+        eyesLead:"Інтернет не має стежити за тобою. Tishina підтримує право на особисті межі й спілкування без алгоритмів, які читають твої слова та складають за ними профіль.",
+        principle:"Розмова віч-на-віч — це ти й твій співрозмовник. <strong>«П’ятому оку» тут не місце.</strong>",
+        eyesPanelTitle:"Особисті межі важливі й в інтернеті",
+        eyesPanelText:"Вільно шукати й спілкуватися — означає мати право не ставати об’єктом профілювання. Жодних алгоритмів, які аналізують твої слова й роблять про тебе висновки. Код проєкту відкритий для перевірки.",
+        communityLead:"Переглянь вихідний код Tishina-OS на GitHub або відкрий Discussions, щоб поділитися думкою, поставити запитання чи запропонувати ідею. Проєкт безкоштовний і відкритий — без платежів і пожертв.",
+        githubDiscussions:"GitHub Discussions — відгуки та думки",
+        legal:"Безкоштовний проєкт із відкритим кодом для інформаційних цілей, без комерційних зборів.",
+        pageTitle:"Tishina — цифрова приватність і вільне спілкування"
+      },
+      sr: {
+        topSubtitle:"Bugarsko-slovenski projekat digitalne privatnosti",status:"Otvoreni kod • Bez praćenja",
+        feature1Title:"Bez telemetrije",feature1Text:"Bez profilisanja i skrivenog praćenja — tvoji podaci ne postaju reklamni profil.",
+        feature2Title:"Pretraga bez oglasa",feature2Text:"Bez plaćenih oglasa, kolačića za praćenje i čuvanja istorije pretrage.",
+        feature3Title:"Direktni šifrovani čet",feature3Text:"Bezglas Chat direktno povezuje uređaje — bez centralnog servera, telefona ili imejla.",
+        
+        chatEyebrow:"Privatan razgovor, bez posrednika",
+        chatLead:"Kada pokreneš čet, on pravi jedinstveni ključ (Peer ID) samo na tvom uređaju. Povezuje te direktno sa uređajem sagovornika — bez servera između, registracije i čuvanja razgovora.",
+        chatPanelTitle:"Lični ključ nastaje na tvom uređaju",
+        chatPanelText:"Peer ID je jedinstveni ključ koji se pravi na tvom uređaju. Podeli ga sa osobom sa kojom želiš da razgovaraš. Čet je namenjen svima, uključujući advokate i novinare kojima je poverljivost naročito važna.",
+        chatStep1:"Pokretanjem četa na tvom uređaju nastaje jedinstveni Peer ID.",
+        chatStep2:"Poveži se direktno sa sagovornikom — uređaj sa uređajem.",
+        chatStep3:"Razgovor je šifrovan; nema centralnog servera ni zapisa.",
+        searchLead:"Nema plaćenih oglasa ni kolačića za praćenje, a istorija pretrage se ne prikuplja. Kada zatvoriš prozor, tragovi sesije nestaju.",
+        eyesTitle:"Razgovor u četiri oka — bez „petog oka“.",
+        eyesLead:"Internet ne treba da te posmatra. Tishina štiti pravo na lične granice i razgovor bez algoritama koji čitaju tvoje reči i na osnovu njih prave profil.",
+        principle:"Razgovor u četiri oka čineš ti i tvoj sagovornik. <strong>Za „peto oko“ tu nema mesta.</strong>",
+        eyesPanelTitle:"Lične granice važe i na internetu",
+        eyesPanelText:"Sloboda pretrage i razgovora podrazumeva pravo da ne budeš profilisan. Bez algoritama koji analiziraju tvoje reči i izvode zaključke o tebi. Kod projekta je otvoren za proveru.",
+        communityLead:"Pogledaj izvorni kod Tishina-OS na GitHub-u ili otvori Discussions i podeli mišljenje, pitanje ili predlog. Projekat je besplatan i otvorenog koda — bez plaćanja i donacija.",
+        githubDiscussions:"GitHub Discussions — utisci i mišljenja",
+        legal:"Besplatan projekat otvorenog koda u informativne svrhe, bez komercijalnih naknada.",
+        pageTitle:"Tishina — digitalna privatnost i slobodna komunikacija"
+      },
+      hr: {
+        topSubtitle:"Bugarsko-slavenski projekt digitalne privatnosti",status:"Otvoreni kod • Bez praćenja",
+        feature1Title:"Bez telemetrije",feature1Text:"Bez profiliranja i skrivenog praćenja — tvoji podaci ne postaju reklamni profil.",
+        feature2Title:"Pretraživanje bez oglasa",feature2Text:"Bez plaćenih oglasa, kolačića za praćenje i pohrane povijesti pretraživanja.",
+        feature3Title:"Izravni šifrirani chat",feature3Text:"Bezglas Chat izravno povezuje uređaje — bez središnjeg poslužitelja, telefona ili e-pošte.",
+        
+        chatEyebrow:"Privatan razgovor, bez posrednika",
+        chatLead:"Pri pokretanju chat stvara jedinstveni ključ (Peer ID) samo na tvojem uređaju. Povezuje te izravno s uređajem sugovornika — bez poslužitelja između, registracije i pohrane razgovora.",
+        chatPanelTitle:"Osobni ključ nastaje na tvojem uređaju",
+        chatPanelText:"Peer ID jedinstveni je ključ stvoren na tvojem uređaju. Podijeli ga s osobom s kojom želiš razgovarati. Chat je za svakoga, uključujući odvjetnike i novinare kojima je povjerljivost posebno važna.",
+        chatStep1:"Pokretanjem chata na tvojem uređaju nastaje jedinstveni Peer ID.",
+        chatStep2:"Poveži se izravno sa sugovornikom — uređaj s uređajem.",
+        chatStep3:"Razgovor je šifriran; nema središnjeg poslužitelja ni zapisa.",
+        searchLead:"Nema plaćenih oglasa ni kolačića za praćenje, a povijest pretraživanja se ne prikuplja. Kad zatvoriš prozor, tragovi sesije nestaju.",
+        eyesTitle:"Razgovor oči u oči — bez „petog oka“.",
+        eyesLead:"Internet ne bi trebao promatrati svaki tvoj korak. Tishina štiti pravo na osobne granice i razgovor bez algoritama koji čitaju tvoje riječi i na temelju njih izrađuju profil.",
+        principle:"Razgovor oči u oči čineš ti i tvoj sugovornik. <strong>Za „peto oko“ ovdje nema mjesta.</strong>",
+        eyesPanelTitle:"Osobne granice vrijede i na internetu",
+        eyesPanelText:"Sloboda pretraživanja i razgovora uključuje pravo da ne budeš profiliran. Bez algoritama koji analiziraju tvoje riječi i donose zaključke o tebi. Kod projekta otvoren je za provjeru.",
+        communityLead:"Pogledaj izvorni kod Tishina-OS-a na GitHubu ili otvori Discussions i podijeli mišljenje, pitanje ili prijedlog. Projekt je besplatan i otvorenog koda — bez plaćanja i donacija.",
+        githubDiscussions:"GitHub Discussions — osvrti i mišljenja",
+        legal:"Besplatan projekt otvorenog koda u informativne svrhe, bez komercijalnih naknada.",
+        pageTitle:"Tishina — digitalna privatnost i slobodna komunikacija"
+      },
+      pl: {
+        topSubtitle:"bułgarsko-słowiański projekt prywatności cyfrowej",status:"Otwarty kod • Bez śledzenia",
+        feature1Title:"Brak telemetrii",feature1Text:"Bez profilowania i ukrytego śledzenia — Twoje dane nie tworzą profilu reklamowego.",
+        feature2Title:"Wyszukiwarka bez reklam",feature2Text:"Bez płatnych reklam, śledzących plików cookie i zapisywania historii wyszukiwania.",
+        feature3Title:"Bezpośredni szyfrowany czat",feature3Text:"Bezglas Chat łączy urządzenia bezpośrednio — bez centralnego serwera, telefonu i e-maila.",
+        
+        chatEyebrow:"Prywatna rozmowa bez pośredników",
+        chatLead:"Po uruchomieniu czat tworzy unikalny klucz (Peer ID), który pozostaje tylko na Twoim urządzeniu. Łączy Cię bezpośrednio z urządzeniem rozmówcy — bez serwera po drodze, rejestracji i zapisywania rozmów.",
+        chatPanelTitle:"Prywatny klucz powstaje na Twoim urządzeniu",
+        chatPanelText:"Peer ID to unikalny klucz utworzony na Twoim urządzeniu. Udostępnij go osobie, z którą chcesz porozmawiać. Czat jest dla każdego, także dla prawników i dziennikarzy, dla których poufność ma szczególne znaczenie.",
+        chatStep1:"Po uruchomieniu czatu na Twoim urządzeniu powstaje unikalny Peer ID.",
+        chatStep2:"Połącz się bezpośrednio z rozmówcą — urządzenie z urządzeniem.",
+        chatStep3:"Rozmowa jest szyfrowana; nie ma centralnego serwera ani zapisu.",
+        searchLead:"Brak płatnych reklam i śledzących plików cookie; historia wyszukiwania nie jest gromadzona. Po zamknięciu okna ślady sesji znikają.",
+        eyesTitle:"Rozmowa w cztery oczy — bez „piątego oka”.",
+        eyesLead:"Internet nie powinien Cię obserwować. Tishina wspiera prawo do prywatności i rozmów bez algorytmów, które czytają Twoje słowa i tworzą na ich podstawie profil.",
+        principle:"W rozmowie w cztery oczy jesteś Ty i Twój rozmówca. <strong>Nie ma w niej miejsca na „piąte oko”.</strong>",
+        eyesPanelTitle:"Prywatność także w internecie",
+        eyesPanelText:"Swobodne wyszukiwanie i rozmowa oznaczają prawo do prywatności. Bez algorytmów analizujących Twoje słowa i wyciągających o Tobie wnioski. Kod projektu jest otwarty do wglądu.",
+        communityLead:"Zajrzyj do kodu źródłowego Tishina-OS na GitHubie albo otwórz Discussions, by podzielić się opinią, pytaniem lub pomysłem. Projekt jest bezpłatny i open source — bez płatności i darowizn.",
+        githubDiscussions:"GitHub Discussions — opinie i komentarze",
+        legal:"Bezpłatny projekt open source o charakterze informacyjnym, bez opłat komercyjnych.",
+        pageTitle:"Tishina — prywatność cyfrowa i swobodna rozmowa"
+      },
+      cs: {
+        topSubtitle:"bulharsko-slovanský projekt digitálního soukromí",status:"Otevřený kód • Bez sledování",
+        feature1Title:"Bez telemetrie",feature1Text:"Bez profilování a skrytého sledování — z tvých dat nevzniká reklamní profil.",
+        feature2Title:"Vyhledávání bez reklam",feature2Text:"Bez placených reklam, sledovacích cookies a ukládání historie hledání.",
+        feature3Title:"Přímý šifrovaný chat",feature3Text:"Bezglas Chat propojuje zařízení přímo — bez centrálního serveru, telefonu či e-mailu.",
+        
+        chatEyebrow:"Soukromý rozhovor bez prostředníků",
+        chatLead:"Při spuštění chat vytvoří jedinečný klíč (Peer ID), který zůstane pouze ve tvém zařízení. Spojí tě přímo se zařízením druhého člověka — bez prostředního serveru, registrace a ukládání rozhovorů.",
+        chatPanelTitle:"Soukromý klíč vzniká ve tvém zařízení",
+        chatPanelText:"Peer ID je jedinečný klíč vytvořený ve tvém zařízení. Sdílej ho s člověkem, se kterým chceš mluvit. Chat je pro každého, včetně právníků a novinářů, pro které je důvěrnost obzvlášť důležitá.",
+        chatStep1:"Po spuštění chatu vznikne v tvém zařízení jedinečný Peer ID.",
+        chatStep2:"Spoj se přímo s druhým člověkem — zařízení se zařízením.",
+        chatStep3:"Rozhovor je šifrovaný; bez centrálního serveru a záznamu.",
+        searchLead:"Bez placených reklam a sledovacích cookies; historie hledání se neshromažďuje. Po zavření okna stopy relace zmizí.",
+        eyesTitle:"Rozhovor mezi čtyřma očima — bez „pátého oka“.",
+        eyesLead:"Internet tě nemá sledovat. Tishina hájí právo na soukromí a rozhovory bez algoritmů, které čtou tvá slova a vytvářejí z nich profil.",
+        principle:"Rozhovor mezi čtyřma očima vedeš ty a druhý člověk. <strong>„Páté oko“ do něj nepatří.</strong>",
+        eyesPanelTitle:"Soukromí i na internetu",
+        eyesPanelText:"Svobodné hledání a komunikace zahrnují právo nebýt profilován. Žádné algoritmy, které analyzují tvá slova a vyvozují z nich závěry o tobě. Kód projektu je veřejně dostupný ke kontrole.",
+        communityLead:"Prohlédni si zdrojový kód Tishina-OS na GitHubu nebo otevři Discussions a napiš svůj názor, otázku či návrh. Projekt je bezplatný a open source — bez plateb a darů.",
+        githubDiscussions:"GitHub Discussions — názory a recenze",
+        legal:"Bezplatný projekt s otevřeným kódem pro informační účely, bez komerčních poplatků.",
+        pageTitle:"Tishina — digitální soukromí a svobodná komunikace"
+      },
+      sk: {
+        topSubtitle:"bulharsko-slovanský projekt digitálneho súkromia",status:"Otvorený kód • Bez sledovania",
+        feature1Title:"Bez telemetrie",feature1Text:"Bez profilovania a skrytého sledovania — tvoje údaje sa nemenia na reklamný profil.",
+        feature2Title:"Vyhľadávanie bez reklám",feature2Text:"Bez platených reklám, sledovacích cookies a ukladania histórie hľadania.",
+        feature3Title:"Priamy šifrovaný chat",feature3Text:"Bezglas Chat spája zariadenia priamo — bez centrálneho servera, telefónu či e-mailu.",
+        
+        chatEyebrow:"Súkromný rozhovor bez sprostredkovateľov",
+        chatLead:"Pri spustení chat vytvorí jedinečný kľúč (Peer ID), ktorý zostane iba v tvojom zariadení. Spojí ťa priamo so zariadením druhej osoby — bez sprostredkujúceho servera, registrácie a ukladania rozhovorov.",
+        chatPanelTitle:"Súkromný kľúč vzniká v tvojom zariadení",
+        chatPanelText:"Peer ID je jedinečný kľúč vytvorený v tvojom zariadení. Zdieľaj ho s človekom, s ktorým chceš hovoriť. Chat je pre každého vrátane právnikov a novinárov, pre ktorých je dôvernosť obzvlášť dôležitá.",
+        chatStep1:"Po spustení chatu vznikne v tvojom zariadení jedinečný Peer ID.",
+        chatStep2:"Spoj sa priamo s druhou osobou — zariadenie so zariadením.",
+        chatStep3:"Rozhovor je šifrovaný; bez centrálneho servera a záznamu.",
+        searchLead:"Bez platených reklám a sledovacích cookies; história vyhľadávania sa nezhromažďuje. Po zatvorení okna stopy relácie zmiznú.",
+        eyesTitle:"Rozhovor medzi štyrmi očami — bez „piateho oka“.",
+        eyesLead:"Internet ťa nemá sledovať. Tishina chráni právo na súkromie a rozhovor bez algoritmov, ktoré čítajú tvoje slová a vytvárajú z nich profil.",
+        principle:"Rozhovor medzi štyrmi očami vedieš ty a druhý človek. <strong>„Piate oko“ doň nepatrí.</strong>",
+        eyesPanelTitle:"Súkromie aj na internete",
+        eyesPanelText:"Slobodné vyhľadávanie a komunikácia zahŕňajú právo nebyť profilovaný. Bez algoritmov, ktoré analyzujú tvoje slová a vyvodzujú z nich závery. Kód projektu je otvorený na kontrolu.",
+        communityLead:"Pozri si zdrojový kód Tishina-OS na GitHube alebo otvor Discussions a podeľ sa o názor, otázku či návrh. Projekt je bezplatný a open source — bez platieb a darov.",
+        githubDiscussions:"GitHub Discussions — názory a recenzie",
+        legal:"Bezplatný projekt s otvoreným kódom na informačné účely, bez komerčných poplatkov.",
+        pageTitle:"Tishina — digitálne súkromie a slobodná komunikácia"
+      },
+      sl: {
+        topSubtitle:"bolgarsko-slovanski projekt digitalne zasebnosti",status:"Odprta koda • Brez sledenja",
+        feature1Title:"Brez telemetrije",feature1Text:"Brez profiliranja in skritega sledenja — tvoji podatki ne postanejo oglaševalski profil.",
+        feature2Title:"Iskanje brez oglasov",feature2Text:"Brez plačljivih oglasov, sledilnih piškotkov in shranjevanja zgodovine iskanja.",
+        feature3Title:"Neposreden šifriran klepet",feature3Text:"Bezglas Chat neposredno poveže napravi — brez osrednjega strežnika, telefona ali e-pošte.",
+        
+        chatEyebrow:"Zaseben pogovor brez posrednikov",
+        chatLead:"Ob zagonu klepet ustvari enolični ključ (Peer ID), ki ostane samo v tvoji napravi. Neposredno te poveže z napravo sogovornika — brez vmesnega strežnika, registracije ali shranjevanja pogovorov.",
+        chatPanelTitle:"Zasebni ključ nastane v tvoji napravi",
+        chatPanelText:"Peer ID je enolični ključ, ustvarjen v tvoji napravi. Deli ga z osebo, s katero želiš govoriti. Klepet je primeren za vsakogar, tudi za odvetnike in novinarje, ki jim je zaupnost še posebej pomembna.",
+        chatStep1:"Ob zagonu klepeta v tvoji napravi nastane enolični Peer ID.",
+        chatStep2:"Neposredno se poveži s sogovornikom — naprava z napravo.",
+        chatStep3:"Pogovor je šifriran; ni osrednjega strežnika ali zapisa.",
+        searchLead:"Brez plačljivih oglasov in sledilnih piškotkov; zgodovina iskanja se ne zbira. Ko zapreš okno, sledi seje izginejo.",
+        eyesTitle:"Pogovor iz oči v oči — brez »petega očesa«.",
+        eyesLead:"Internet ne bi smel opazovati tvojih pogovorov. Tishina zagovarja pravico do zasebnosti in pogovora brez algoritmov, ki berejo tvoje besede ter na njihovi podlagi ustvarjajo profil.",
+        principle:"Pogovor iz oči v oči sta ti in tvoj sogovornik. <strong>Za »peto oko« v njem ni prostora.</strong>",
+        eyesPanelTitle:"Zasebnost tudi na internetu",
+        eyesPanelText:"Svobodno iskanje in pogovor vključujeta pravico, da nisi profiliran. Brez algoritmov, ki analizirajo tvoje besede in sklepajo o tebi. Koda projekta je odprta za pregled.",
+        communityLead:"Oglej si izvorno kodo Tishina-OS na GitHubu ali odpri Discussions ter deli mnenje, vprašanje ali predlog. Projekt je brezplačen in odprtokoden — brez plačil ali donacij.",
+        githubDiscussions:"GitHub Discussions — mnenja in odzivi",
+        legal:"Brezplačen odprtokodni projekt za informativne namene, brez komercialnih pristojbin.",
+        pageTitle:"Tishina — digitalna zasebnost in svoboden pogovor"
+      },
+      en: {
+        topSubtitle:"Bulgarian-Slavic digital privacy project",status:"Open source • No tracking",
+        feature1Title:"No telemetry",feature1Text:"No profiling or hidden tracking — your data is not turned into an advertising profile.",
+        feature2Title:"Ad-free search",feature2Text:"No paid ads, tracking cookies, or stored search history.",
+        feature3Title:"Direct encrypted chat",feature3Text:"Bezglas Chat connects devices directly — with no central server, phone, or email.",
+        
+        chatEyebrow:"Private conversations, no middleman",
+        chatLead:"When launched, the chat creates a unique key (Peer ID) that stays only on your device. It connects you directly to the other person's device — with no server in between, no registration, and no conversation logs.",
+        chatPanelTitle:"Your private key is created on your device",
+        chatPanelText:"Your Peer ID is a unique key created on your device. Share it with the person you want to talk to. The chat is for everyone, including lawyers and journalists who need confidentiality most.",
+        chatStep1:"Launching the chat creates a unique Peer ID on your device.",
+        chatStep2:"Connect directly to the other person — device to device.",
+        chatStep3:"Conversations are encrypted; there is no central server or log.",
+        searchLead:"No paid ads or tracking cookies, and search history is not collected. Close the window and the traces from your session disappear.",
+        eyesTitle:"A face-to-face conversation, without the “fifth eye.”",
+        eyesLead:"The internet should not watch your conversations. Tishina stands for your right to personal boundaries and to talk without algorithms reading your words and building a profile from them.",
+        principle:"A face-to-face conversation is between you and the person you choose. <strong>There is no place for a “fifth eye.”</strong>",
+        eyesPanelTitle:"Your boundaries matter online, too",
+        eyesPanelText:"The freedom to search and talk includes the right not to be profiled. No algorithms analyzing your words and drawing conclusions about you. The project code is open for inspection.",
+        communityLead:"Browse the Tishina-OS source code on GitHub or open Discussions to share feedback, ask a question, or suggest an idea. The project is free and open source — no payments or donations.",
+        githubDiscussions:"GitHub Discussions — feedback and reviews",
+        legal:"Free open-source project for informational purposes, with no commercial fees.",
+        pageTitle:"Tishina — digital privacy and free communication"
+      }
+    };
+    Object.keys(updatedCopy).forEach((language) => Object.assign(dictionaries[language], updatedCopy[language]));
+
+    const viewNames = ["home", "chat", "search", "eyes", "community"];
+    let activeLanguage = "bg";
+    function setTranslation(element, value) {
+      const openTag = "<strong>";
+      const closeTag = "</strong>";
+      const openIndex = value.indexOf(openTag);
+      const closeIndex = value.indexOf(closeTag, openIndex + openTag.length);
+      if (openIndex === -1 || closeIndex === -1) {
+        element.textContent = value;
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      fragment.append(document.createTextNode(value.slice(0, openIndex)));
+      const emphasis = document.createElement("strong");
+      emphasis.textContent = value.slice(openIndex + openTag.length, closeIndex);
+      fragment.append(emphasis);
+      fragment.append(document.createTextNode(value.slice(closeIndex + closeTag.length)));
+      element.replaceChildren(fragment);
+    }
+
+    function showView(name) {
+      if (!viewNames.includes(name)) return;
+      document.querySelectorAll(".view").forEach((view) => view.classList.toggle("active", view.id === name));
+      document.querySelectorAll(".nav-item").forEach((button) => {
+        const selected = button.dataset.view === name;
+        button.classList.toggle("active", selected);
+        if (selected) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+    }
+    function setLanguage(code) {
+      const words = dictionaries[code];
+      if (!words) return;
+      activeLanguage = code;
+      document.documentElement.lang = code;
+      document.title = words.pageTitle;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (words[key] !== undefined) setTranslation(element, words[key]);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        const key = element.dataset.i18nPlaceholder;
+        if (words[key] !== undefined) element.placeholder = words[key];
+      });
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        const key = element.dataset.i18nAriaLabel;
+        if (words[key] !== undefined) element.setAttribute("aria-label", words[key]);
+      });
+      document.querySelectorAll(".language, .english").forEach((button) => {
+        const selected = button.dataset.lang === code;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+    document.querySelectorAll(".nav-item").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
+    document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => showView(button.dataset.go)));
+    document.querySelectorAll("[data-lang]").forEach((button) => button.addEventListener("click", () => setLanguage(button.dataset.lang)));
+    document.querySelector("[data-home-link]").addEventListener("click", (event) => { event.preventDefault(); showView("home"); });
+    document.querySelector("#search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const words = dictionaries[activeLanguage];
+      const input = document.querySelector("#search-input");
+      const response = document.querySelector("#search-response");
+      response.textContent = input.value.trim() ? words.searchFeedback : words.searchEmpty;
+    });
+    setLanguage("bg");
+  </script>
+</body>
+</html>

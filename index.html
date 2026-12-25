@@ -277,19 +277,23 @@
       .top-note { flex-wrap: wrap; font-size: 14px; }
       .workspace { min-height: 0; display: flex; flex-direction: column; }
       .rail {
-        order: -1; flex-direction: row; justify-content: space-between; align-items: stretch; gap: 4px;
-        padding: 7px 8px; overflow-x: auto; border-left: 0; border-bottom: 1px solid var(--line);
-        background: rgba(8, 13, 26, .86);
+        position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; order: -1;
+        display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px;
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); overflow: hidden;
+        border: 0; border-top: 1px solid var(--line); background: rgba(8, 13, 26, .96);
       }
-      .nav-item { width: auto; min-width: 56px; min-height: 54px; flex: 1 0 56px; padding: 6px 4px; gap: 4px; font-size: 14px; font-weight: 700; line-height: 1.15; }
+      .nav-item { width: 100%; min-width: 0; min-height: 62px; padding: 5px 2px; gap: 4px; font-size: 10px; font-weight: 700; line-height: 1.15; }
       .nav-item svg { width: 18px; height: 18px; flex: 0 0 auto; }
-      .stage { display: block; min-height: 0; padding: 20px 16px; overflow: visible; }
+      .nav-item .nav-chat-icon { width: 22px; height: 22px; }
+      .nav-item span { min-width: 0; overflow-wrap: anywhere; text-align: center; }
+      .stage { display: block; width: 100%; min-height: 0; padding: 20px 16px 104px; overflow: visible; }
       .view { width: 100%; max-height: none; overflow: visible; }
       .home-layout, .page-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
       .logo-word { font-size: clamp(44px, 12vw, 58px); }
       h1 { font-size: clamp(30px, 8vw, 40px); margin: 12px 0; }
       h2 { font-size: clamp(28px, 7vw, 38px); margin: 10px 0; }
       .lead { max-width: 680px; font-size: 17px; line-height: 1.55; margin-bottom: 14px; }
+      .home-copy .lead { text-align: center; margin-left: auto; margin-right: auto; }
       .actions { gap: 9px; }
       .button { min-height: 44px; padding: 0 14px; font-size: 15px; }
       .pill-row { gap: 7px; margin-top: 14px; }
@@ -317,9 +321,16 @@
       .github-card { padding: 13px; margin-bottom: 9px; }
       .github-card strong { font-size: 17px; }
       .github-card small { font-size: 17px; }
+      .download-table { min-width: 0; }
+      .download-table th, .download-table td { padding: 10px 6px; }
+      .download-table tbody th { min-width: 0; font-size: 13px; }
+      .download-table tbody td { font-size: 13px; }
+      .bezglas-product { flex-wrap: wrap; gap: 5px; }
+      .bezglas-product img { width: 28px; height: 28px; }
+      .install-button { min-width: 0; min-height: 42px; padding: 7px 6px; font-size: 13px; white-space: normal; }
       .footer { min-height: 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); gap: 8px; }
-      .languages { width: 100%; max-width: 620px; flex-wrap: wrap; justify-content: center; gap: 8px; }
-      .language, .english { min-height: 40px; padding: 8px 10px; }
+      .languages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; max-width: 440px; gap: 4px; }
+      .language, .english { width: 100%; min-width: 0; min-height: 40px; padding: 6px 2px; font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; }
       .footer-bottom { flex-direction: column; flex-wrap: nowrap; gap: 7px; font-size: 14px; }
       .copyright { max-width: 620px; border-left: 0; padding-left: 0; line-height: 1.5; }
     }

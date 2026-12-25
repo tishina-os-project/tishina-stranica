@@ -128,6 +128,7 @@
     .feature-icon svg { width: 17px; height: 17px; }
     .feature h3 { font-size: 16px; margin-bottom: 0; letter-spacing: -.02em; }
     .feature p { color: #e2e8f0; font-size: 17px; line-height: 1.35; margin-bottom: 0; }
+    .feature-link { color: inherit; cursor: pointer; font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
     .page-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .75fr); gap: 20px; align-items: center; }
     .info-panel { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(20, 29, 49, .85), rgba(12, 18, 32, .78)); border-radius: 17px; padding: 15px; }
     .info-panel h3 { font-size: 17px; margin-bottom: 5px; }
@@ -170,6 +171,14 @@
     .simple-message { max-width: 860px; margin: 0 auto; color: #e2e8f0; font-size: clamp(18px, 2.1vw, 24px); line-height: 1.55; text-align: center; }
     .chat-view-content { display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .chat-view-icon { display: block; width: 88px; height: 88px; border-radius: 20px; }
+    #chat.view.active { overflow-y: auto; }
+    .chat-guide { width: 100%; max-width: 760px; padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: rgba(15, 23, 42, .78); text-align: left; }
+    .chat-guide h2 { margin: 0 0 18px; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; }
+    .chat-guide h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+    .chat-guide p, .chat-guide li { color: #e2e8f0; font-size: 16px; line-height: 1.6; }
+    .chat-guide p { margin: 0; }
+    .chat-guide ol { display: grid; gap: 20px; margin: 20px 0 0; padding-left: 25px; }
+    .chat-guide ul { display: grid; gap: 8px; margin: 0; padding-left: 20px; }
     .terms-content { display: grid; gap: 18px; }
     .terms-section h3 { margin: 0 0 6px; font-size: 18px; }
     .terms-section p { margin: 0; color: #e2e8f0; font-size: 16px; line-height: 1.55; }
@@ -306,6 +315,7 @@
       .feature { min-height: 0; padding: 15px; }
       .feature-icon { width: 34px; height: 34px; margin-bottom: 9px; }
       .feature h3 { font-size: 17px; margin-bottom: 5px; }
+      .feature-link { font-size: 17px; }
       .feature p { font-size: 17px; line-height: 1.5; }
       .info-panel { padding: 17px; }
       .info-panel h3 { font-size: 17px; }
@@ -329,6 +339,7 @@
       .bezglas-product img { width: 28px; height: 28px; }
       .install-button { min-width: 0; min-height: 42px; padding: 7px 6px; font-size: 13px; white-space: normal; }
       .footer { min-height: 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); gap: 8px; }
+      .app:has(#chat.active) .footer { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
       .languages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; max-width: 440px; gap: 4px; }
       .language, .english { width: 100%; min-width: 0; min-height: 40px; padding: 6px 2px; font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; }
       .footer-bottom { flex-direction: column; flex-wrap: nowrap; gap: 7px; font-size: 14px; }
@@ -356,17 +367,36 @@
           <div class="features">
             <article class="feature"><h3 data-i18n="feature1Title">Без телеметрия</h3></article>
             <article class="feature"><h3 data-i18n="feature2Title">Точни уеб адреси</h3></article>
-            <article class="feature"><h3 data-i18n="feature3Title">Директен криптиран чат</h3></article>
+            <button class="feature feature-link" type="button" data-go="chat"><span data-i18n="feature3Title">Директен криптиран чат</span></button>
           </div>
         </section>
 
         <section class="view" id="os" aria-labelledby="os-title">
           <h2 class="simple-message" id="os-title" data-i18n="osMessage">В процес на разработка</h2>
         </section>
-        <section class="view" id="chat" data-i18n-aria-label="navChat">
+        <section class="view" id="chat" data-i18n-aria-label="navChat" tabindex="0">
           <div class="chat-view-content">
             <img class="chat-view-icon" src="./bezglas-icon.svg" alt="" aria-hidden="true">
-            <p class="simple-message" data-i18n="chatText">Bezglas Chat позволява директен криптиран разговор само между двама души, без централен сървър да чете или запазва съобщенията ви. Влизате за секунди без регистрация, без телефонни номера и без лични профили. След приключване на разговора не остава никаква история.</p>
+            <div class="chat-guide">
+              <h2 data-i18n="guideTitle">Ръководство за инсталиране и работа с Bezglas Chat</h2>
+              <section>
+                <h3 data-i18n="guideIntroTitle">Какво представлява Bezglas Chat</h3>
+                <p data-i18n="guideIntro">Bezglas Chat е разговор между двама души без регистрация, телефонен номер, имейл, потребителско име или профил. Приложението не записва история на съобщенията; по време на разговора те се виждат от участниците. Другият участник може да ги копира или заснеме. Поддържат се 10 езика.</p>
+              </section>
+              <ol>
+                <li>
+                  <h3 data-i18n="guideInstallTitle">Инсталиране</h3>
+                  <ul>
+                    <li data-i18n="guideAndroid">Android: отворете приложението в Chrome, натиснете трите точки ⋮ и изберете „Добавяне към началния екран“ или „Инсталиране“.</li>
+                    <li data-i18n="guideIos">iPhone/iPad: отворете приложението в Safari, натиснете „Споделяне“ и изберете „Добавяне към Начален екран“.</li>
+                    <li data-i18n="guideComputer">Лаптоп/компютър: отворете приложението в Chrome или Edge и натиснете иконата „Инсталиране“ в адресната лента.</li>
+                  </ul>
+                </li>
+                <li><h3 data-i18n="guideFirstTitle">Първо влизане</h3><p data-i18n="guideFirst">Изберете един от 10-те езика, прочетете деветте раздела на условията докрай и натиснете „Приемам“. По-късно можете да отворите „Условия“ и да ги затворите с „Затвори“.</p></li>
+                <li><h3 data-i18n="guideConnectTitle">Свързване на двама души</h3><p data-i18n="guideConnect">Уговорете предварително общ таен код на стая. В левия панел всеки избира „Добави контакт / стая“, въвежда псевдоним за контакта и същия код и натиска „Добави контакт“. Изберете стаята: сива точка означава, че писането е заключено; зелена точка „Активен“ означава, че можете да пишете на живо.</p></li>
+                <li><h3 data-i18n="guideDeleteTitle">Изтриване на съобщения и стаи</h3><p data-i18n="guideDelete">При активна връзка „Изчисти“ изчиства разговора и при двамата; ако известието не може да бъде изпратено, свържете се отново и опитайте пак. При излизане или затваряне приложението прави опит да изчисти разговорите автоматично. За да изтриете стая от устройството, използвайте „Изтрий стаята“ чрез десен бутон или кошчето на компютър, или чрез задържане с пръст или кошчето на телефон.</p></li>
+              </ol>
+            </div>
           </div>
         </section>
         <section class="view" id="community" data-i18n-aria-label="navCommunity">
@@ -1621,6 +1651,160 @@
       }
     };
     Object.keys(legalUpdate).forEach((language) => Object.assign(dictionaries[language], legalUpdate[language]));
+
+    const chatGuideCopy = {
+      bg: {
+        guideTitle: "Ръководство за инсталиране и работа с Bezglas Chat",
+        guideIntroTitle: "Какво представлява Bezglas Chat",
+        guideIntro: "Bezglas Chat е разговор между двама души без регистрация, телефонен номер, имейл, потребителско име или профил. Приложението не записва история на съобщенията; по време на разговора те се виждат от участниците. Другият участник може да ги копира или заснеме. Поддържат се 10 езика.",
+        guideInstallTitle: "Инсталиране",
+        guideAndroid: "Android: отворете приложението в Chrome, натиснете трите точки ⋮ и изберете „Добавяне към началния екран“ или „Инсталиране“.",
+        guideIos: "iPhone/iPad: отворете приложението в Safari, натиснете „Споделяне“ и изберете „Добавяне към Начален екран“.",
+        guideComputer: "Лаптоп/компютър: отворете приложението в Chrome или Edge и натиснете иконата „Инсталиране“ в адресната лента.",
+        guideFirstTitle: "Първо влизане",
+        guideFirst: "Изберете един от 10-те езика, прочетете деветте раздела на условията докрай и натиснете „Приемам“. По-късно можете да отворите „Условия“ и да ги затворите с „Затвори“.",
+        guideConnectTitle: "Свързване на двама души",
+        guideConnect: "Уговорете предварително общ таен код на стая. В левия панел всеки избира „Добави контакт / стая“, въвежда псевдоним за контакта и същия код и натиска „Добави контакт“. Изберете стаята: сива точка означава, че писането е заключено; зелена точка „Активен“ означава, че можете да пишете на живо.",
+        guideDeleteTitle: "Изтриване на съобщения и стаи",
+        guideDelete: "При активна връзка „Изчисти“ изчиства разговора и при двамата; ако известието не може да бъде изпратено, свържете се отново и опитайте пак. При излизане или затваряне приложението прави опит да изчисти разговорите автоматично. За да изтриете стая от устройството, използвайте „Изтрий стаята“ чрез десен бутон или кошчето на компютър, или чрез задържане с пръст или кошчето на телефон."
+      },
+      ru: {
+        guideTitle: "Руководство по установке и использованию Bezglas Chat",
+        guideIntroTitle: "Что такое Bezglas Chat",
+        guideIntro: "Bezglas Chat позволяет общаться двум людям без регистрации, номера телефона, электронной почты, имени пользователя и профиля. Приложение не сохраняет историю сообщений; во время разговора они видны участникам. Собеседник может скопировать сообщения или сделать снимок экрана. Поддерживаются 10 языков.",
+        guideInstallTitle: "Установка",
+        guideAndroid: "Android: откройте приложение в Chrome, нажмите три точки ⋮ и выберите «Добавить на главный экран» или «Установить».",
+        guideIos: "iPhone/iPad: откройте приложение в Safari, нажмите «Поделиться» и выберите «На экран Домой».",
+        guideComputer: "Ноутбук или компьютер: откройте приложение в Chrome или Edge и нажмите значок «Установить» в адресной строке.",
+        guideFirstTitle: "Первый вход",
+        guideFirst: "Выберите один из 10 языков, прочитайте все девять разделов условий до конца и нажмите «Принимаю». Позже можно открыть «Условия» и закрыть их кнопкой «Закрыть».",
+        guideConnectTitle: "Как связаться вдвоём",
+        guideConnect: "Заранее договоритесь об общем секретном коде комнаты. На левой панели каждый выбирает «Добавить контакт / комнату», вводит псевдоним контакта и один и тот же код, затем нажимает «Добавить контакт». Выберите комнату: серая точка означает, что ввод заблокирован; зелёная точка «Активен» — что можно переписываться в реальном времени.",
+        guideDeleteTitle: "Удаление сообщений и комнат",
+        guideDelete: "При активном соединении кнопка «Очистить» очищает разговор у обоих; если уведомление не удалось отправить, подключитесь снова и повторите попытку. При выходе или закрытии приложение пытается автоматически очистить разговоры. Чтобы удалить комнату с устройства, выберите «Удалить комнату» правой кнопкой мыши или через значок корзины на компьютере либо удержанием пальца или через корзину на телефоне."
+      },
+      uk: {
+        guideTitle: "Посібник зі встановлення та використання Bezglas Chat",
+        guideIntroTitle: "Що таке Bezglas Chat",
+        guideIntro: "Bezglas Chat дає змогу спілкуватися двом людям без реєстрації, номера телефону, електронної пошти, імені користувача чи профілю. Застосунок не зберігає історію повідомлень; під час розмови їх бачать учасники. Співрозмовник може скопіювати повідомлення або зробити знімок екрана. Підтримуються 10 мов.",
+        guideInstallTitle: "Встановлення",
+        guideAndroid: "Android: відкрийте застосунок у Chrome, натисніть три крапки ⋮ і виберіть «Додати на головний екран» або «Встановити».",
+        guideIos: "iPhone/iPad: відкрийте застосунок у Safari, натисніть «Поділитися» і виберіть «На початковий екран».",
+        guideComputer: "Ноутбук або комп’ютер: відкрийте застосунок у Chrome чи Edge і натисніть значок «Встановити» в адресному рядку.",
+        guideFirstTitle: "Перший вхід",
+        guideFirst: "Виберіть одну з 10 мов, прочитайте всі дев’ять розділів умов до кінця й натисніть «Приймаю». Пізніше можна відкрити «Умови» та закрити їх кнопкою «Закрити».",
+        guideConnectTitle: "Як з’єднатися вдвох",
+        guideConnect: "Заздалегідь домовтеся про спільний таємний код кімнати. На лівій панелі кожен вибирає «Додати контакт / кімнату», вводить псевдонім контакту й той самий код і натискає «Додати контакт». Виберіть кімнату: сіра крапка означає, що введення заблоковане; зелена крапка «Активний» — що можна листуватися наживо.",
+        guideDeleteTitle: "Видалення повідомлень і кімнат",
+        guideDelete: "За активного з’єднання кнопка «Очистити» очищає розмову в обох; якщо сповіщення не вдалося надіслати, підключіться знову й повторіть спробу. Під час виходу або закриття застосунок намагається автоматично очистити розмови. Щоб видалити кімнату з пристрою, виберіть «Видалити кімнату» правою кнопкою миші або через кошик на комп’ютері чи утриманням пальця або через кошик на телефоні."
+      },
+      sr: {
+        guideTitle: "Uputstvo za instaliranje i korišćenje Bezglas Chata",
+        guideIntroTitle: "Šta je Bezglas Chat",
+        guideIntro: "Bezglas Chat omogućava razgovor dve osobe bez registracije, broja telefona, imejl adrese, korisničkog imena i profila. Aplikacija ne čuva istoriju poruka; tokom razgovora one su vidljive učesnicima. Sagovornik može da ih kopira ili snimi ekran. Podržano je 10 jezika.",
+        guideInstallTitle: "Instaliranje",
+        guideAndroid: "Android: otvorite aplikaciju u Chrome-u, pritisnite tri tačke ⋮ i izaberite „Dodaj na početni ekran“ ili „Instaliraj“.",
+        guideIos: "iPhone/iPad: otvorite aplikaciju u Safari-ju, pritisnite „Deli“ i izaberite „Dodaj na početni ekran“.",
+        guideComputer: "Laptop ili računar: otvorite aplikaciju u Chrome-u ili Edge-u i pritisnite ikonu za instaliranje u adresnoj traci.",
+        guideFirstTitle: "Prvo pokretanje",
+        guideFirst: "Izaberite jedan od 10 jezika, pročitajte svih devet odeljaka uslova do kraja i pritisnite „Прихватам“. Kasnije možete otvoriti „Услови“ i zatvoriti ih dugmetom „Затвори“.",
+        guideConnectTitle: "Povezivanje dve osobe",
+        guideConnect: "Unapred dogovorite zajednički tajni kod sobe. U levom panelu svako bira „Додај контакт / собу“, unosi nadimak kontakta i isti kod, a zatim pritiska „Додај контакт“. Izaberite sobu: siva tačka znači da je pisanje zaključano; zelena tačka „Активан“ znači da možete da pišete uživo.",
+        guideDeleteTitle: "Brisanje poruka i soba",
+        guideDelete: "Dok je veza aktivna, „Очисти“ briše razgovor kod oba učesnika; ako obaveštenje ne može da se pošalje, povežite se ponovo i pokušajte opet. Pri izlasku ili zatvaranju aplikacija pokušava automatski da obriše razgovore. Da biste uklonili sobu sa uređaja, izaberite „Обриши собу“ desnim klikom ili preko korpe na računaru, odnosno zadržavanjem prsta ili preko korpe na telefonu."
+      },
+      hr: {
+        guideTitle: "Vodič za instaliranje i korištenje Bezglas Chata",
+        guideIntroTitle: "Što je Bezglas Chat",
+        guideIntro: "Bezglas Chat omogućuje razgovor dviju osoba bez registracije, telefonskog broja, e-pošte, korisničkog imena ili profila. Aplikacija ne sprema povijest poruka; tijekom razgovora vide ih sudionici. Sugovornik ih može kopirati ili snimiti zaslon. Podržano je 10 jezika.",
+        guideInstallTitle: "Instaliranje",
+        guideAndroid: "Android: otvorite aplikaciju u Chromeu, pritisnite tri točke ⋮ i odaberite „Dodaj na početni zaslon“ ili „Instaliraj“.",
+        guideIos: "iPhone/iPad: otvorite aplikaciju u Safariju, pritisnite „Dijeli“ i odaberite „Dodaj na početni zaslon“.",
+        guideComputer: "Prijenosno ili stolno računalo: otvorite aplikaciju u Chromeu ili Edgeu i pritisnite ikonu za instaliranje u adresnoj traci.",
+        guideFirstTitle: "Prvo pokretanje",
+        guideFirst: "Odaberite jedan od 10 jezika, pročitajte svih devet odjeljaka uvjeta do kraja i pritisnite „Prihvaćam“. Kasnije možete otvoriti „Uvjeti“ i zatvoriti ih gumbom „Zatvori“.",
+        guideConnectTitle: "Povezivanje dviju osoba",
+        guideConnect: "Unaprijed dogovorite zajednički tajni kod sobe. U lijevoj ploči svatko odabire „Dodaj kontakt / sobu“, unosi nadimak kontakta i isti kod te pritišće „Dodaj kontakt“. Odaberite sobu: siva točka znači da je pisanje zaključano; zelena točka „Aktivan“ znači da možete pisati uživo.",
+        guideDeleteTitle: "Brisanje poruka i soba",
+        guideDelete: "Dok je veza aktivna, „Očisti“ briše razgovor kod oba sudionika; ako se obavijest ne može poslati, ponovno se povežite i pokušajte opet. Pri izlasku ili zatvaranju aplikacija pokušava automatski očistiti razgovore. Za uklanjanje sobe s uređaja odaberite „Izbriši sobu“ desnim klikom ili preko koša na računalu odnosno držanjem prsta ili preko koša na telefonu."
+      },
+      pl: {
+        guideTitle: "Instrukcja instalacji i obsługi Bezglas Chat",
+        guideIntroTitle: "Czym jest Bezglas Chat",
+        guideIntro: "Bezglas Chat umożliwia rozmowę dwóch osób bez rejestracji, numeru telefonu, adresu e-mail, nazwy użytkownika i profilu. Aplikacja nie zapisuje historii wiadomości; podczas rozmowy widzą je uczestnicy. Rozmówca może je skopiować lub zrobić zrzut ekranu. Dostępnych jest 10 języków.",
+        guideInstallTitle: "Instalacja",
+        guideAndroid: "Android: otwórz aplikację w Chrome, naciśnij trzy kropki ⋮ i wybierz „Dodaj do ekranu głównego” lub „Zainstaluj”.",
+        guideIos: "iPhone/iPad: otwórz aplikację w Safari, naciśnij „Udostępnij” i wybierz „Do ekranu początkowego”.",
+        guideComputer: "Laptop lub komputer: otwórz aplikację w Chrome albo Edge i naciśnij ikonę instalacji na pasku adresu.",
+        guideFirstTitle: "Pierwsze uruchomienie",
+        guideFirst: "Wybierz jeden z 10 języków, przeczytaj do końca wszystkie dziewięć części warunków i naciśnij „Akceptuję”. Później możesz otworzyć „Warunki” i zamknąć je przyciskiem „Zamknij”.",
+        guideConnectTitle: "Łączenie dwóch osób",
+        guideConnect: "Ustalcie wcześniej wspólny tajny kod pokoju. W lewym panelu każda osoba wybiera „Dodaj kontakt / pokój”, wpisuje pseudonim kontaktu oraz ten sam kod i naciska „Dodaj kontakt”. Wybierz pokój: szara kropka oznacza blokadę pisania, a zielona kropka „Aktywny” — możliwość pisania na żywo.",
+        guideDeleteTitle: "Usuwanie wiadomości i pokoi",
+        guideDelete: "Przy aktywnym połączeniu „Wyczyść” usuwa rozmowę u obu osób; jeśli nie uda się wysłać powiadomienia, połączcie się ponownie i spróbujcie jeszcze raz. Przy wyjściu lub zamknięciu aplikacja próbuje automatycznie wyczyścić rozmowy. Aby usunąć pokój z urządzenia, wybierz „Usuń pokój” prawym przyciskiem myszy lub przez kosz na komputerze albo przez przytrzymanie palcem lub kosz na telefonie."
+      },
+      cs: {
+        guideTitle: "Průvodce instalací a používáním Bezglas Chatu",
+        guideIntroTitle: "Co je Bezglas Chat",
+        guideIntro: "Bezglas Chat umožňuje rozhovor dvou lidí bez registrace, telefonního čísla, e-mailu, uživatelského jména či profilu. Aplikace neukládá historii zpráv; během rozhovoru je vidí účastníci. Druhý účastník je může zkopírovat nebo pořídit snímek obrazovky. Podporováno je 10 jazyků.",
+        guideInstallTitle: "Instalace",
+        guideAndroid: "Android: otevřete aplikaci v Chromu, klepněte na tři tečky ⋮ a zvolte „Přidat na plochu“ nebo „Nainstalovat“.",
+        guideIos: "iPhone/iPad: otevřete aplikaci v Safari, klepněte na „Sdílet“ a zvolte „Přidat na plochu“.",
+        guideComputer: "Notebook nebo počítač: otevřete aplikaci v Chromu či Edge a v adresním řádku klepněte na ikonu instalace.",
+        guideFirstTitle: "První spuštění",
+        guideFirst: "Vyberte jeden z 10 jazyků, přečtěte všech devět částí podmínek až do konce a stiskněte „Souhlasím“. Později můžete otevřít „Podmínky“ a zavřít je tlačítkem „Zavřít“.",
+        guideConnectTitle: "Spojení dvou lidí",
+        guideConnect: "Předem se domluvte na společném tajném kódu místnosti. V levém panelu každý zvolí „Přidat kontakt / místnost“, zadá přezdívku kontaktu a stejný kód a stiskne „Přidat kontakt“. Vyberte místnost: šedá tečka znamená, že je psaní uzamčeno; zelená tečka „Aktivní“ znamená, že si můžete psát živě.",
+        guideDeleteTitle: "Mazání zpráv a místností",
+        guideDelete: "Při aktivním spojení tlačítko „Vymazat“ smaže rozhovor u obou účastníků; pokud se oznámení nepodaří odeslat, znovu se připojte a zkuste to znovu. Při odchodu nebo zavření se aplikace pokusí rozhovory automaticky vymazat. Chcete-li odstranit místnost ze zařízení, zvolte „Odstranit místnost“ pravým tlačítkem myši či přes koš na počítači nebo podržením prstu či přes koš na telefonu."
+      },
+      sk: {
+        guideTitle: "Sprievodca inštaláciou a používaním Bezglas Chatu",
+        guideIntroTitle: "Čo je Bezglas Chat",
+        guideIntro: "Bezglas Chat umožňuje rozhovor dvoch ľudí bez registrácie, telefónneho čísla, e-mailu, používateľského mena či profilu. Aplikácia neukladá históriu správ; počas rozhovoru ich vidia účastníci. Druhý účastník ich môže skopírovať alebo urobiť snímku obrazovky. Podporovaných je 10 jazykov.",
+        guideInstallTitle: "Inštalácia",
+        guideAndroid: "Android: otvorte aplikáciu v Chrome, ťuknite na tri bodky ⋮ a vyberte „Pridať na plochu“ alebo „Inštalovať“.",
+        guideIos: "iPhone/iPad: otvorte aplikáciu v Safari, ťuknite na „Zdieľať“ a vyberte „Pridať na plochu“.",
+        guideComputer: "Notebook alebo počítač: otvorte aplikáciu v Chrome či Edge a v paneli s adresou ťuknite na ikonu inštalácie.",
+        guideFirstTitle: "Prvé spustenie",
+        guideFirst: "Vyberte jeden z 10 jazykov, prečítajte všetkých deväť častí podmienok až do konca a stlačte „Súhlasím“. Neskôr môžete otvoriť „Podmienky“ a zavrieť ich tlačidlom „Zavrieť“.",
+        guideConnectTitle: "Spojenie dvoch ľudí",
+        guideConnect: "Vopred sa dohodnite na spoločnom tajnom kóde miestnosti. V ľavom paneli každý vyberie „Pridať kontakt / miestnosť“, zadá prezývku kontaktu a rovnaký kód a stlačí „Pridať kontakt“. Vyberte miestnosť: sivá bodka znamená, že písanie je zamknuté; zelená bodka „Aktívny“ znamená, že si môžete písať naživo.",
+        guideDeleteTitle: "Mazanie správ a miestností",
+        guideDelete: "Pri aktívnom spojení tlačidlo „Vymazať“ vymaže rozhovor u oboch účastníkov; ak sa oznámenie nepodarí odoslať, znova sa pripojte a skúste to znovu. Pri odchode alebo zatvorení sa aplikácia pokúsi rozhovory automaticky vymazať. Ak chcete odstrániť miestnosť zo zariadenia, vyberte „Odstrániť miestnosť“ pravým tlačidlom myši či cez kôš na počítači alebo podržaním prsta či cez kôš na telefóne."
+      },
+      sl: {
+        guideTitle: "Vodnik za namestitev in uporabo Bezglas Chata",
+        guideIntroTitle: "Kaj je Bezglas Chat",
+        guideIntro: "Bezglas Chat omogoča pogovor dveh oseb brez registracije, telefonske številke, e-pošte, uporabniškega imena ali profila. Aplikacija ne shranjuje zgodovine sporočil; med pogovorom jih vidita udeleženca. Sogovornik jih lahko kopira ali zajame zaslon. Podprtih je 10 jezikov.",
+        guideInstallTitle: "Namestitev",
+        guideAndroid: "Android: odprite aplikacijo v Chromu, pritisnite tri pike ⋮ in izberite »Dodaj na začetni zaslon« ali »Namesti«.",
+        guideIos: "iPhone/iPad: odprite aplikacijo v Safariju, pritisnite »Deli« in izberite »Dodaj na začetni zaslon«.",
+        guideComputer: "Prenosnik ali računalnik: odprite aplikacijo v Chromu ali Edgeu in pritisnite ikono za namestitev v naslovni vrstici.",
+        guideFirstTitle: "Prvi zagon",
+        guideFirst: "Izberite enega od 10 jezikov, do konca preberite vseh devet razdelkov pogojev in pritisnite »Sprejmem«. Pozneje lahko odprete »Pogoji« in jih zaprete z gumbom »Zapri«.",
+        guideConnectTitle: "Povezava dveh oseb",
+        guideConnect: "Vnaprej se dogovorita za skupno skrivno kodo sobe. Na levi plošči vsak izbere »Dodaj stik / sobo«, vnese vzdevek stika in isto kodo ter pritisne »Dodaj stik«. Izberite sobo: siva pika pomeni, da je pisanje zaklenjeno; zelena pika »Aktiven« pomeni, da lahko pišete v živo.",
+        guideDeleteTitle: "Brisanje sporočil in sob",
+        guideDelete: "Ob aktivni povezavi »Počisti« izbriše pogovor pri obeh udeležencih; če obvestila ni mogoče poslati, se znova povežite in poskusite še enkrat. Ob izhodu ali zaprtju aplikacija poskusi samodejno počistiti pogovore. Če želite sobo odstraniti iz naprave, izberite »Izbriši sobo« z desnim klikom ali prek koša v računalniku oziroma z dolgim pritiskom ali prek koša na telefonu."
+      },
+      en: {
+        guideTitle: "Bezglas Chat installation and usage guide",
+        guideIntroTitle: "What is Bezglas Chat",
+        guideIntro: "Bezglas Chat lets two people talk without registration, a phone number, email, username or profile. The app does not save message history; participants can see messages during the conversation. The other participant can copy them or take a screenshot. Ten languages are supported.",
+        guideInstallTitle: "Installation",
+        guideAndroid: "Android: open the app in Chrome, tap the three dots ⋮ and choose “Add to Home screen” or “Install”.",
+        guideIos: "iPhone/iPad: open the app in Safari, tap “Share” and choose “Add to Home Screen”.",
+        guideComputer: "Laptop or computer: open the app in Chrome or Edge and select the install icon in the address bar.",
+        guideFirstTitle: "First launch",
+        guideFirst: "Choose one of the 10 languages, read all nine sections of the terms to the end and select “I agree”. Later, you can open “Terms” and close them with “Close”.",
+        guideConnectTitle: "Connecting two people",
+        guideConnect: "Agree on a shared secret room code in advance. In the left panel, each person selects “Add Contact / Room”, enters a nickname for the contact and the same code, then selects “Add contact”. Select the room: a grey dot means typing is locked; a green “Active” dot means you can type live.",
+        guideDeleteTitle: "Deleting messages and rooms",
+        guideDelete: "While connected, “Clear” clears the conversation for both participants; if the notice cannot be sent, reconnect and try again. When you leave or close the app, it attempts to clear conversations automatically. To remove a room from the device, choose “Delete room” via right-click or the bin on a computer, or by long-pressing or using the bin on a phone."
+      }
+    };
+    Object.keys(chatGuideCopy).forEach((language) => Object.assign(dictionaries[language], chatGuideCopy[language]));
 
     const viewNames = ["home", "os", "chat", "community", "download", "install"];
     function setTranslation(element, value) {

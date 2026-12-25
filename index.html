@@ -158,7 +158,7 @@
     .rail { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 0; border-left: 1px solid var(--line); background: rgba(8, 13, 26, .37); padding: 8px 7px; }
     .nav-item { width: 128px; min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent; background: transparent; color: #cbd5e1; border-radius: 14px; font-size: 14px; font-weight: 700; line-height: 1.2; cursor: pointer; transition: .18s ease; }
     .nav-item svg { width: 20px; height: 20px; }
-    .nav-item .nav-chat-icon { width: 34px; height: 34px; border-radius: 8px; }
+    .nav-item .nav-chat-icon, .nav-item .nav-os-icon { width: 34px; height: 34px; border-radius: 8px; }
     .nav-item:hover { color: #cdd9f5; background: rgba(255,255,255,.035); }
     .nav-item.active { color: #c7d7ff; border-color: rgba(130, 161, 243, .19); background: linear-gradient(145deg, rgba(76, 115, 204, .18), rgba(121, 87, 205, .11)); box-shadow: inset 0 1px rgba(255,255,255,.045); }
     .conditions-dialog {
@@ -169,8 +169,8 @@
     .conditions-dialog::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(4px); }
     .conditions-dialog h2 { margin: 0 0 16px; }
     .simple-message { max-width: 860px; margin: 0 auto; color: #e2e8f0; font-size: clamp(18px, 2.1vw, 24px); line-height: 1.55; text-align: center; }
-    .chat-view-content { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-    .chat-view-icon { display: block; width: 88px; height: 88px; border-radius: 20px; }
+    .chat-view-content, .os-view-content { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .chat-view-icon, .os-view-icon { display: block; width: 88px; height: 88px; border-radius: 20px; }
     #chat.view.active { overflow-y: auto; }
     .chat-guide { width: 100%; max-width: 760px; padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: rgba(15, 23, 42, .78); text-align: left; }
     .chat-guide h2 { margin: 0 0 18px; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; }
@@ -293,7 +293,7 @@
       }
       .nav-item { width: 100%; min-width: 0; min-height: 62px; padding: 5px 2px; gap: 4px; font-size: 10px; font-weight: 700; line-height: 1.15; }
       .nav-item svg { width: 18px; height: 18px; flex: 0 0 auto; }
-      .nav-item .nav-chat-icon { width: 34px; height: 34px; }
+      .nav-item .nav-chat-icon, .nav-item .nav-os-icon { width: 34px; height: 34px; }
       .nav-item span { min-width: 0; overflow-wrap: anywhere; text-align: center; }
       .stage { display: block; width: 100%; min-height: 0; padding: 20px 16px 104px; overflow: visible; }
       .view { width: 100%; max-height: none; overflow: visible; }
@@ -372,7 +372,10 @@
         </section>
 
         <section class="view" id="os" aria-labelledby="os-title">
-          <h2 class="simple-message" id="os-title" data-i18n="osMessage">В процес на разработка</h2>
+          <div class="os-view-content">
+            <img class="os-view-icon" src="./tishina-os-icon.svg" alt="" aria-hidden="true">
+            <h2 class="simple-message" id="os-title" data-i18n="osMessage">В процес на разработка</h2>
+          </div>
         </section>
         <section class="view" id="chat" data-i18n-aria-label="navChat" tabindex="0">
           <div class="chat-view-content">
@@ -433,7 +436,7 @@
 
       <nav class="rail" aria-label="Основна навигация" data-i18n-aria-label="ariaMainNav">
         <button class="nav-item active" type="button" data-view="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none"><path d="m3.5 10 8.5-7 8.5 7v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="navHome">Начало</span></button>
-        <button class="nav-item" type="button" data-view="os"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16.5V20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="navOs">Tishina-OS</span></button>
+        <button class="nav-item" type="button" data-view="os"><img class="nav-os-icon" src="./tishina-os-icon.svg" alt="" aria-hidden="true"><span data-i18n="navOs">Tishina-OS</span></button>
         <button class="nav-item" type="button" data-view="chat"><img class="nav-chat-icon" src="./bezglas-icon.svg" alt="" aria-hidden="true"><span data-i18n="navChat">Bezglas Chat</span></button>
         <a class="nav-item" href="https://github.com/tishina-os-project" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.2 3.23.91.1-.72.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.14 3.08-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.24-5.11 5.51.4.35.75 1.02.75 2.06v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span data-i18n="navCommunity">GitHub & Отзиви</span></a>
         <button class="nav-item terms-button" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M5 3.5h9l5 5v12H5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3.5v5h5M8 13h8M8 16h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="termsButton">Условия</span></button>

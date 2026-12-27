@@ -371,8 +371,32 @@
           </div>
         </section>
 
-        <section class="view" id="os" aria-labelledby="os-title">
-          <div class="chat-view-content"><img class="chat-view-icon" src="./tishina-os-icon.svg" alt="" aria-hidden="true"><div class="chat-guide"><h2 data-i18n="osGuideTitle">Ръководство за работа с Tishina-OS</h2><section><h3 data-i18n="osGuideIntroTitle">Какво представлява Tishina-OS</h3><p data-i18n="osGuideIntro">Tishina-OS е поверителна работна среда и операционна система за компютър и лаптоп, създадена за защита на личните данни и спокойна работа без проследяване. Обединява директна криптирана комуникация без централен сървър, търсене без реклами и профили, както и вградена защита на поверителността. Поддържат се 10 езика.</p></section><ol><li><h3 data-i18n="osGuideStep1Title">Стартиране и избор на език</h3><p data-i18n="osGuideStep1Text">Отворете Tishina-OS от раздела „Изтегли“ (или я стартирайте на компютър/лаптоп), изберете един от 10-те езика и приемете условията за поверителност.</p></li><li><h3 data-i18n="osGuideStep2Title">Поверително търсене без следене</h3><p data-i18n="osGuideStep2Text">Използвайте вграденото търсене без рекламни профили, проследяване или запазване на историята ви.</p></li><li><h3 data-i18n="osGuideStep3Title">Директна криптирана стая</h3><p data-i18n="osGuideStep3Text">Свържете се директно чрез общ таен код на стаята без регистрация, телефонен номер или сървър, който да пази съобщенията.</p></li></ol></div></div></section>
+        <section class="view" id="os" data-i18n-aria-label="navOs" tabindex="0">
+          <div class="chat-view-content">
+            <img class="chat-view-icon" src="./tishina-os-icon.svg" alt="" aria-hidden="true">
+            <div class="chat-guide">
+              <h2 data-i18n="osGuideTitle">Ръководство за инсталиране и работа с Tishina-OS</h2>
+              <section>
+                <h3 data-i18n="osGuideIntroTitle">Какво представлява Tishina-OS</h3>
+                <p data-i18n="osGuideIntro">Tishina-OS е поверителна работна среда и операционна система за компютър и лаптоп, създадена за защита на личните данни, комуникацията и търсенето без проследяване. Системата работи без регистрация, телефонен номер, имейл или централен сървър, който да записва действията ви. Обединява директна криптирана връзка от точка до точка, търсене без реклами и профили, както и вградени защити на поверителността. Поддържат се 10 езика.</p>
+              </section>
+              <ol>
+                <li>
+                  <h3 data-i18n="osGuideInstallTitle">Инсталиране</h3>
+                  <ul>
+                    <li data-i18n="osGuideInstallWeb">Лаптоп/компютър (уеб приложение): отворете Tishina-OS от раздела „Изтегли“ в Chrome или Edge, натиснете иконата „Инсталиране“ в адресната лента и я добавете като самостоятелно приложение.</li>
+                    <li data-i18n="osGuideInstallSystem">Системна инсталация на компютър (Tishina-OS): стартирайте готовия образ на лаптоп или настолен компютър за пълна изолация на програмите, защитена мрежова стена и работа без следи.</li>
+                    <li data-i18n="osGuideInstallUsb">Преносим режим от USB флашка (Tishina-OS Live): включете подготвената USB флашка и стартирайте системата директно в оперативната памет (RAM), без да оставяте следи на твърдия диск.</li>
+                  </ul>
+                </li>
+                <li><h3 data-i18n="osGuideFirstTitle">Първо влизане</h3><p data-i18n="osGuideFirst">Изберете един от 10-те езика, прочетете деветте раздела на условията за поверителност докрай и натиснете „Приемам“. По-късно винаги можете да отворите „Условия“ и да ги прегледате отново.</p></li>
+                <li><h3 data-i18n="osGuideSearchTitle">Поверително търсене без следене</h3><p data-i18n="osGuideSearch">Използвайте вградената търсачка за свободно търсене в интернет без рекламни профили, проследяващи бисквитки, телеметрия или запазване на историята на търсенията.</p></li>
+                <li><h3 data-i18n="osGuideRoomTitle">Директна криптирана стая (P2P)</h3><p data-i18n="osGuideRoom">Уговорете предварително общ таен код на стаята. Въведете псевдоним и същия таен код, за да се свържете директно от устройство на устройство (Peer-to-Peer) без регистрация или сървър по средата. По време на разговора съобщенията се виждат само от участниците.</p></li>
+                <li><h3 data-i18n="osGuideCleanTitle">Изчистване на съобщения и сесия</h3><p data-i18n="osGuideClean">Приложението не записва история на разговорите и търсенията в облак или външна база данни. Можете мигновено да изчистите разговора и стаята, а при затваряне или изключване временните данни се премахват автоматично от паметта.</p></li>
+              </ol>
+            </div>
+          </div>
+        </section>
         <section class="view" id="chat" data-i18n-aria-label="navChat" tabindex="0">
           <div class="chat-view-content">
             <img class="chat-view-icon" src="./bezglas-icon.svg" alt="" aria-hidden="true">
@@ -1116,7 +1140,7 @@
         termsTitle: "Terms"
       }
     };
-    const osGuideCopy = { bg: { osGuideTitle: "Ръководство за работа с Tishina-OS", osGuideIntroTitle: "Какво представлява Tishina-OS", osGuideIntro: "Tishina-OS е поверителна работна среда и операционна система за компютър и лаптоп, създадена за защита на личните данни и спокойна работа без проследяване. Обединява директна криптирана комуникация без централен сървър, търсене без реклами и профили, както и вградена защита на поверителността. Поддържат се 10 езика.", osGuideStep1Title: "Стартиране и избор на език", osGuideStep1Text: "Отворете Tishina-OS от раздела „Изтегли“ (или я стартирайте на компютър/лаптоп), изберете един от 10-те езика и приемете условията за поверителност.", osGuideStep2Title: "Поверително търсене без следене", osGuideStep2Text: "Използвайте вграденото търсене без рекламни профили, проследяване или запазване на историята ви.", osGuideStep3Title: "Директна криптирана стая", osGuideStep3Text: "Свържете се директно чрез общ таен код на стаята без регистрация, телефонен номер или сървър, който да пази съобщенията." }, en: { osGuideTitle: "Tishina-OS User Guide", osGuideIntroTitle: "What is Tishina-OS", osGuideIntro: "Tishina-OS is a privacy-focused workspace and operating environment for desktop and laptop computers, designed to protect personal data without tracking. It combines direct encrypted peer-to-peer communication without a central server, ad-free search, and built-in privacy safeguards. 10 languages are supported.", osGuideStep1Title: "Launch and Language Selection", osGuideStep1Text: "Open Tishina-OS from the Download section (or boot it on your computer/laptop), select one of the 10 languages, and accept the privacy terms.", osGuideStep2Title: "Private Search Without Tracking", osGuideStep2Text: "Use the built-in search without advertising profiles, tracking cookies, or saved search history.", osGuideStep3Title: "Direct Encrypted Room", osGuideStep3Text: "Connect directly using a shared secret room code without registration, phone numbers, or a central server storing your messages." }, ru: { osGuideTitle: "Руководство по работе с Tishina-OS", osGuideIntroTitle: "Что такое Tishina-OS", osGuideIntro: "Tishina-OS — это конфиденциальная рабочая среда и операционная система для компьютера и ноутбука, созданная для защиты личных данных без слежки. Она объединяет прямую зашифрованную связь без центрального сервера, поиск без рекламы и встроенную защиту приватности. Поддерживается 10 языков.", osGuideStep1Title: "Запуск и выбор языка", osGuideStep1Text: "Откройте Tishina-OS в разделе «Скачать» (или запустите на компьютере/ноутбуке), выберите один из 10 языков и примите условия конфиденциальности.", osGuideStep2Title: "Конфиденциальный поиск без слежки", osGuideStep2Text: "Используйте встроенный поиск без рекламных профилей, отслеживания и сохранения истории.", osGuideStep3Title: "Прямая зашифрованная комната", osGuideStep3Text: "Общайтесь напрямую по общему секретному коду комнаты без регистрации, номера телефона или сервера, хранящего переписку." } }; Object.keys(osGuideCopy).forEach((l) => { if (dictionaries[l]) Object.assign(dictionaries[l], osGuideCopy[l]); }); Object.keys(dictionaries).forEach((l) => { if (!osGuideCopy[l]) Object.assign(dictionaries[l], osGuideCopy.en); }); Object.keys(stepTwoCopy).forEach((language) => Object.assign(dictionaries[language], stepTwoCopy[language]));
+    Object.keys(stepTwoCopy).forEach((language) => Object.assign(dictionaries[language], stepTwoCopy[language]));
 
     const stepThreeCopy = {
       bg: {
@@ -1649,6 +1673,180 @@
       }
     };
     Object.keys(legalUpdate).forEach((language) => Object.assign(dictionaries[language], legalUpdate[language]));
+
+    const fullOsGuideCopy = {
+      bg: {
+        osGuideTitle: "Ръководство за инсталиране и работа с Tishina-OS",
+        osGuideIntroTitle: "Какво представлява Tishina-OS",
+        osGuideIntro: "Tishina-OS е поверителна работна среда и операционна система за компютър и лаптоп, създадена за защита на личните данни, комуникацията и търсенето без проследяване. Системата работи без регистрация, телефонен номер, имейл или централен сървър, който да записва действията ви. Обединява директна криптирана връзка от точка до точка, търсене без реклами и профили, както и вградени защити на поверителността. Поддържат се 10 езика.",
+        osGuideInstallTitle: "Инсталиране",
+        osGuideInstallWeb: "Лаптоп/компютър (уеб приложение): отворете Tishina-OS от раздела „Изтегли“ в Chrome или Edge, натиснете иконата „Инсталиране“ в адресната лента и я добавете като самостоятелно приложение.",
+        osGuideInstallSystem: "Системна инсталация на компютър (Tishina-OS): стартирайте готовия образ на лаптоп или настолен компютър за пълна изолация на програмите, защитена мрежова стена и работа без следи.",
+        osGuideInstallUsb: "Преносим режим от USB флашка (Tishina-OS Live): включете подготвената USB флашка и стартирайте системата директно в оперативната памет (RAM), без да оставяте следи на твърдия диск.",
+        osGuideFirstTitle: "Първо влизане",
+        osGuideFirst: "Изберете един от 10-те езика, прочетете деветте раздела на условията за поверителност докрай и натиснете „Приемам“. По-късно винаги можете да отворите „Условия“ и да ги прегледате отново.",
+        osGuideSearchTitle: "Поверително търсене без следене",
+        osGuideSearch: "Използвайте вградената търсачка за свободно търсене в интернет без рекламни профили, проследяващи бисквитки, телеметрия или запазване на историята на търсенията.",
+        osGuideRoomTitle: "Директна криптирана стая (P2P)",
+        osGuideRoom: "Уговорете предварително общ таен код на стаята. Въведете псевдоним и същия таен код, за да се свържете директно от устройство на устройство (Peer-to-Peer) без регистрация или сървър по средата. По време на разговора съобщенията се виждат само от участниците.",
+        osGuideCleanTitle: "Изчистване на съобщения и сесия",
+        osGuideClean: "Приложението не записва история на разговорите и търсенията в облак или външна база данни. Можете мигновено да изчистите разговора и стаята, а при затваряне или изключване временните данни се премахват автоматично от паметта."
+      },
+      ru: {
+        osGuideTitle: "Руководство по установке и использованию Tishina-OS",
+        osGuideIntroTitle: "Что такое Tishina-OS",
+        osGuideIntro: "Tishina-OS — это конфиденциальная рабочая среда и операционная система для компьютера и ноутбука, созданная для защиты личных данных, общения и поиска без отслеживания. Система работает без регистрации, номера телефона, электронной почты и центрального сервера, записывающего ваши действия. Она объединяет прямое зашифрованное соединение между устройствами, поиск без рекламы и профилей, а также встроенные средства защиты конфиденциальности. Поддерживаются 10 языков.",
+        osGuideInstallTitle: "Установка",
+        osGuideInstallWeb: "Ноутбук или компьютер (веб-приложение): откройте Tishina-OS из раздела «Скачать» в Chrome или Edge, нажмите значок «Установить» в адресной строке и добавьте её как самостоятельное приложение.",
+        osGuideInstallSystem: "Установка системы на компьютер (Tishina-OS): запустите готовый образ на ноутбуке или настольном компьютере для полной изоляции программ, защиты сетевым экраном и работы без следов.",
+        osGuideInstallUsb: "Переносной режим с USB-накопителя (Tishina-OS Live): подключите подготовленный USB-накопитель и запустите систему непосредственно в оперативной памяти (RAM), не оставляя следов на жёстком диске.",
+        osGuideFirstTitle: "Первый вход",
+        osGuideFirst: "Выберите один из 10 языков, прочитайте до конца все девять разделов условий конфиденциальности и нажмите «Принимаю». Позже вы всегда сможете открыть «Условия» и снова их просмотреть.",
+        osGuideSearchTitle: "Конфиденциальный поиск без отслеживания",
+        osGuideSearch: "Используйте встроенную поисковую систему для свободного поиска в интернете без рекламных профилей, отслеживающих файлов cookie, телеметрии и сохранения истории поиска.",
+        osGuideRoomTitle: "Прямая зашифрованная комната (P2P)",
+        osGuideRoom: "Заранее договоритесь об общем секретном коде комнаты. Введите псевдоним и тот же секретный код, чтобы соединиться напрямую между устройствами (Peer-to-Peer) без регистрации и промежуточного сервера. Во время разговора сообщения видны только участникам.",
+        osGuideCleanTitle: "Очистка сообщений и сеанса",
+        osGuideClean: "Приложение не сохраняет историю разговоров и поиска в облаке или внешней базе данных. Вы можете мгновенно очистить разговор и комнату, а при закрытии или выключении временные данные автоматически удаляются из памяти."
+      },
+      uk: {
+        osGuideTitle: "Посібник зі встановлення та використання Tishina-OS",
+        osGuideIntroTitle: "Що таке Tishina-OS",
+        osGuideIntro: "Tishina-OS — це приватне робоче середовище й операційна система для комп’ютера та ноутбука, створена для захисту особистих даних, спілкування й пошуку без відстеження. Система працює без реєстрації, номера телефону, електронної пошти чи центрального сервера, який записує ваші дії. Вона поєднує пряме зашифроване з’єднання між пристроями, пошук без реклами та профілів і вбудовані засоби захисту приватності. Підтримуються 10 мов.",
+        osGuideInstallTitle: "Встановлення",
+        osGuideInstallWeb: "Ноутбук або комп’ютер (вебзастосунок): відкрийте Tishina-OS із розділу «Завантажити» у Chrome або Edge, натисніть значок «Встановити» в адресному рядку й додайте її як окремий застосунок.",
+        osGuideInstallSystem: "Встановлення системи на комп’ютер (Tishina-OS): запустіть готовий образ на ноутбуці або настільному комп’ютері для повної ізоляції програм, захисту мережевим екраном і роботи без слідів.",
+        osGuideInstallUsb: "Портативний режим із USB-накопичувача (Tishina-OS Live): підключіть підготовлений USB-накопичувач і запустіть систему безпосередньо в оперативній пам’яті (RAM), не залишаючи слідів на жорсткому диску.",
+        osGuideFirstTitle: "Перший вхід",
+        osGuideFirst: "Оберіть одну з 10 мов, прочитайте до кінця всі дев’ять розділів умов приватності й натисніть «Приймаю». Пізніше ви завжди зможете відкрити «Умови» та переглянути їх знову.",
+        osGuideSearchTitle: "Приватний пошук без відстеження",
+        osGuideSearch: "Використовуйте вбудовану пошукову систему для вільного пошуку в інтернеті без рекламних профілів, файлів cookie для відстеження, телеметрії та збереження історії пошуку.",
+        osGuideRoomTitle: "Пряма зашифрована кімната (P2P)",
+        osGuideRoom: "Заздалегідь домовтеся про спільний секретний код кімнати. Введіть псевдонім і той самий секретний код, щоб з’єднатися безпосередньо між пристроями (Peer-to-Peer) без реєстрації та проміжного сервера. Під час розмови повідомлення бачать лише учасники.",
+        osGuideCleanTitle: "Очищення повідомлень і сеансу",
+        osGuideClean: "Застосунок не зберігає історію розмов і пошуку в хмарі чи зовнішній базі даних. Ви можете миттєво очистити розмову й кімнату, а під час закриття або вимкнення тимчасові дані автоматично видаляються з пам’яті."
+      },
+      sr: {
+        osGuideTitle: "Uputstvo za instaliranje i korišćenje Tishina-OS-a",
+        osGuideIntroTitle: "Šta je Tishina-OS",
+        osGuideIntro: "Tishina-OS je privatno radno okruženje i operativni sistem za računar i laptop, namenjen zaštiti ličnih podataka, komunikacije i pretraživanja bez praćenja. Sistem radi bez registracije, broja telefona, e-pošte ili centralnog servera koji beleži vaše aktivnosti. Objedinjuje direktnu šifrovanu vezu između uređaja, pretragu bez reklama i profila i ugrađene zaštite privatnosti. Podržano je 10 jezika.",
+        osGuideInstallTitle: "Instaliranje",
+        osGuideInstallWeb: "Laptop ili računar (veb aplikacija): otvorite Tishina-OS iz odeljka „Preuzmi“ u Chrome-u ili Edge-u, pritisnite ikonu „Instaliraj“ u adresnoj traci i dodajte je kao samostalnu aplikaciju.",
+        osGuideInstallSystem: "Instalacija sistema na računar (Tishina-OS): pokrenite pripremljenu sliku sistema na laptopu ili desktop računaru za potpunu izolaciju programa, zaštitni zid i rad bez tragova.",
+        osGuideInstallUsb: "Prenosivi režim sa USB memorije (Tishina-OS Live): priključite pripremljenu USB memoriju i pokrenite sistem direktno u radnoj memoriji (RAM), bez ostavljanja tragova na čvrstom disku.",
+        osGuideFirstTitle: "Prvo prijavljivanje",
+        osGuideFirst: "Izaberite jedan od 10 jezika, pročitajte svih devet odeljaka uslova privatnosti do kraja i pritisnite „Prihvatam“. Kasnije uvek možete otvoriti „Uslovi“ i ponovo ih pregledati.",
+        osGuideSearchTitle: "Privatna pretraga bez praćenja",
+        osGuideSearch: "Koristite ugrađeni pretraživač za slobodnu pretragu interneta bez reklamnih profila, kolačića za praćenje, telemetrije ili čuvanja istorije pretrage.",
+        osGuideRoomTitle: "Direktna šifrovana soba (P2P)",
+        osGuideRoom: "Unapred dogovorite zajednički tajni kod sobe. Unesite pseudonim i isti tajni kod da biste se povezali direktno od uređaja do uređaja (Peer-to-Peer), bez registracije ili posrednog servera. Tokom razgovora poruke vide samo učesnici.",
+        osGuideCleanTitle: "Brisanje poruka i sesije",
+        osGuideClean: "Aplikacija ne čuva istoriju razgovora i pretrage u oblaku ili spoljnoj bazi podataka. Možete odmah očistiti razgovor i sobu, a pri zatvaranju ili isključivanju privremeni podaci se automatski uklanjaju iz memorije."
+      },
+      hr: {
+        osGuideTitle: "Vodič za instalaciju i korištenje Tishina-OS-a",
+        osGuideIntroTitle: "Što je Tishina-OS",
+        osGuideIntro: "Tishina-OS je privatno radno okruženje i operativni sustav za računalo i prijenosno računalo, osmišljen za zaštitu osobnih podataka, komunikacije i pretraživanja bez praćenja. Sustav radi bez registracije, telefonskog broja, e-pošte ili središnjeg poslužitelja koji bilježi vaše aktivnosti. Objedinjuje izravnu šifriranu vezu između uređaja, pretraživanje bez oglasa i profila te ugrađenu zaštitu privatnosti. Podržano je 10 jezika.",
+        osGuideInstallTitle: "Instalacija",
+        osGuideInstallWeb: "Prijenosno računalo ili računalo (web-aplikacija): otvorite Tishina-OS iz odjeljka „Preuzmi“ u Chromeu ili Edgeu, pritisnite ikonu „Instaliraj“ u adresnoj traci i dodajte je kao samostalnu aplikaciju.",
+        osGuideInstallSystem: "Instalacija sustava na računalo (Tishina-OS): pokrenite pripremljenu sliku sustava na prijenosnom ili stolnom računalu za potpunu izolaciju programa, zaštitu vatrozidom i rad bez tragova.",
+        osGuideInstallUsb: "Prijenosni način rada s USB memorije (Tishina-OS Live): priključite pripremljenu USB memoriju i pokrenite sustav izravno u radnoj memoriji (RAM), bez ostavljanja tragova na tvrdom disku.",
+        osGuideFirstTitle: "Prva prijava",
+        osGuideFirst: "Odaberite jedan od 10 jezika, pročitajte svih devet odjeljaka uvjeta privatnosti do kraja i pritisnite „Prihvaćam“. Kasnije uvijek možete otvoriti „Uvjeti“ i ponovno ih pregledati.",
+        osGuideSearchTitle: "Privatno pretraživanje bez praćenja",
+        osGuideSearch: "Upotrijebite ugrađenu tražilicu za slobodno pretraživanje interneta bez oglašivačkih profila, kolačića za praćenje, telemetrije ili spremanja povijesti pretraživanja.",
+        osGuideRoomTitle: "Izravna šifrirana soba (P2P)",
+        osGuideRoom: "Unaprijed dogovorite zajednički tajni kod sobe. Unesite pseudonim i isti tajni kod kako biste se povezali izravno između uređaja (Peer-to-Peer), bez registracije ili posrednog poslužitelja. Tijekom razgovora poruke vide samo sudionici.",
+        osGuideCleanTitle: "Brisanje poruka i sesije",
+        osGuideClean: "Aplikacija ne sprema povijest razgovora i pretraživanja u oblak ili vanjsku bazu podataka. Možete odmah očistiti razgovor i sobu, a pri zatvaranju ili isključivanju privremeni podaci automatski se uklanjaju iz memorije."
+      },
+      pl: {
+        osGuideTitle: "Instrukcja instalacji i użytkowania Tishina-OS",
+        osGuideIntroTitle: "Czym jest Tishina-OS",
+        osGuideIntro: "Tishina-OS to prywatne środowisko pracy i system operacyjny dla komputerów stacjonarnych i laptopów, stworzone do ochrony danych osobowych, komunikacji i wyszukiwania bez śledzenia. System działa bez rejestracji, numeru telefonu, adresu e-mail ani centralnego serwera zapisującego Twoją aktywność. Łączy bezpośrednie szyfrowane połączenie między urządzeniami, wyszukiwanie bez reklam i profili oraz wbudowane zabezpieczenia prywatności. Obsługuje 10 języków.",
+        osGuideInstallTitle: "Instalacja",
+        osGuideInstallWeb: "Laptop lub komputer (aplikacja internetowa): otwórz Tishina-OS z sekcji „Pobierz” w Chrome lub Edge, kliknij ikonę „Zainstaluj” na pasku adresu i dodaj ją jako samodzielną aplikację.",
+        osGuideInstallSystem: "Instalacja systemu na komputerze (Tishina-OS): uruchom gotowy obraz na laptopie lub komputerze stacjonarnym, aby zapewnić pełną izolację programów, ochronę zaporą sieciową i pracę bez śladów.",
+        osGuideInstallUsb: "Tryb przenośny z pamięci USB (Tishina-OS Live): podłącz przygotowaną pamięć USB i uruchom system bezpośrednio w pamięci operacyjnej (RAM), nie pozostawiając śladów na dysku twardym.",
+        osGuideFirstTitle: "Pierwsze uruchomienie",
+        osGuideFirst: "Wybierz jeden z 10 języków, przeczytaj do końca wszystkie dziewięć sekcji warunków prywatności i kliknij „Akceptuję”. Później zawsze możesz otworzyć „Warunki” i ponownie je przejrzeć.",
+        osGuideSearchTitle: "Prywatne wyszukiwanie bez śledzenia",
+        osGuideSearch: "Korzystaj z wbudowanej wyszukiwarki, aby swobodnie przeszukiwać internet bez profili reklamowych, śledzących plików cookie, telemetrii i zapisywania historii wyszukiwania.",
+        osGuideRoomTitle: "Bezpośredni szyfrowany pokój (P2P)",
+        osGuideRoom: "Ustalcie wcześniej wspólny tajny kod pokoju. Wpisz pseudonim i ten sam tajny kod, aby połączyć się bezpośrednio między urządzeniami (Peer-to-Peer), bez rejestracji i serwera pośredniczącego. Podczas rozmowy wiadomości widzą tylko uczestnicy.",
+        osGuideCleanTitle: "Czyszczenie wiadomości i sesji",
+        osGuideClean: "Aplikacja nie zapisuje historii rozmów i wyszukiwania w chmurze ani zewnętrznej bazie danych. Możesz natychmiast wyczyścić rozmowę i pokój, a po zamknięciu lub wyłączeniu dane tymczasowe są automatycznie usuwane z pamięci."
+      },
+      sk: {
+        osGuideTitle: "Sprievodca inštaláciou a používaním Tishina-OS",
+        osGuideIntroTitle: "Čo je Tishina-OS",
+        osGuideIntro: "Tishina-OS je súkromné pracovné prostredie a operačný systém pre počítač a notebook, vytvorený na ochranu osobných údajov, komunikácie a vyhľadávania bez sledovania. Systém funguje bez registrácie, telefónneho čísla, e-mailu alebo centrálneho servera, ktorý zaznamenáva vaše aktivity. Spája priame šifrované spojenie medzi zariadeniami, vyhľadávanie bez reklám a profilov a zabudovanú ochranu súkromia. Podporuje 10 jazykov.",
+        osGuideInstallTitle: "Inštalácia",
+        osGuideInstallWeb: "Notebook alebo počítač (webová aplikácia): otvorte Tishina-OS zo sekcie „Stiahnuť“ v prehliadači Chrome alebo Edge, stlačte ikonu „Inštalovať“ v paneli s adresou a pridajte ju ako samostatnú aplikáciu.",
+        osGuideInstallSystem: "Inštalácia systému do počítača (Tishina-OS): spustite pripravený obraz na notebooku alebo stolnom počítači na úplnú izoláciu programov, ochranu firewallom a prácu bez stôp.",
+        osGuideInstallUsb: "Prenosný režim z USB kľúča (Tishina-OS Live): pripojte pripravený USB kľúč a spustite systém priamo v operačnej pamäti (RAM) bez zanechania stôp na pevnom disku.",
+        osGuideFirstTitle: "Prvé prihlásenie",
+        osGuideFirst: "Vyberte jeden z 10 jazykov, do konca si prečítajte všetkých deväť častí podmienok ochrany súkromia a stlačte „Súhlasím“. Neskôr môžete kedykoľvek otvoriť „Podmienky“ a znova si ich prezrieť.",
+        osGuideSearchTitle: "Súkromné vyhľadávanie bez sledovania",
+        osGuideSearch: "Používajte zabudovaný vyhľadávač na slobodné vyhľadávanie na internete bez reklamných profilov, sledovacích súborov cookie, telemetrie alebo ukladania histórie vyhľadávania.",
+        osGuideRoomTitle: "Priama šifrovaná miestnosť (P2P)",
+        osGuideRoom: "Vopred sa dohodnite na spoločnom tajnom kóde miestnosti. Zadajte prezývku a rovnaký tajný kód na priame spojenie medzi zariadeniami (Peer-to-Peer) bez registrácie alebo sprostredkujúceho servera. Počas rozhovoru vidia správy iba účastníci.",
+        osGuideCleanTitle: "Vymazanie správ a relácie",
+        osGuideClean: "Aplikácia neukladá históriu rozhovorov a vyhľadávania do cloudu ani externej databázy. Rozhovor a miestnosť môžete okamžite vyčistiť a pri zatvorení alebo vypnutí sa dočasné údaje automaticky odstránia z pamäte."
+      },
+      cs: {
+        osGuideTitle: "Průvodce instalací a používáním Tishina-OS",
+        osGuideIntroTitle: "Co je Tishina-OS",
+        osGuideIntro: "Tishina-OS je soukromé pracovní prostředí a operační systém pro počítač a notebook, vytvořený k ochraně osobních údajů, komunikace a vyhledávání bez sledování. Systém funguje bez registrace, telefonního čísla, e-mailu nebo centrálního serveru, který zaznamenává vaše aktivity. Spojuje přímé šifrované spojení mezi zařízeními, vyhledávání bez reklam a profilů a vestavěnou ochranu soukromí. Podporuje 10 jazyků.",
+        osGuideInstallTitle: "Instalace",
+        osGuideInstallWeb: "Notebook nebo počítač (webová aplikace): otevřete Tishina-OS ze sekce „Stáhnout“ v prohlížeči Chrome nebo Edge, stiskněte ikonu „Instalovat“ v adresním řádku a přidejte ji jako samostatnou aplikaci.",
+        osGuideInstallSystem: "Instalace systému do počítače (Tishina-OS): spusťte připravený obraz na notebooku nebo stolním počítači pro úplnou izolaci programů, ochranu firewallem a práci beze stop.",
+        osGuideInstallUsb: "Přenosný režim z USB flash disku (Tishina-OS Live): připojte připravený USB flash disk a spusťte systém přímo v operační paměti (RAM), aniž byste zanechali stopy na pevném disku.",
+        osGuideFirstTitle: "První přihlášení",
+        osGuideFirst: "Vyberte jeden z 10 jazyků, přečtěte si do konce všech devět částí podmínek ochrany soukromí a stiskněte „Souhlasím“. Později můžete kdykoli otevřít „Podmínky“ a znovu si je prohlédnout.",
+        osGuideSearchTitle: "Soukromé vyhledávání bez sledování",
+        osGuideSearch: "Používejte vestavěný vyhledávač ke svobodnému vyhledávání na internetu bez reklamních profilů, sledovacích souborů cookie, telemetrie nebo ukládání historie vyhledávání.",
+        osGuideRoomTitle: "Přímá šifrovaná místnost (P2P)",
+        osGuideRoom: "Předem se dohodněte na společném tajném kódu místnosti. Zadejte přezdívku a stejný tajný kód pro přímé spojení mezi zařízeními (Peer-to-Peer) bez registrace nebo zprostředkujícího serveru. Během rozhovoru vidí zprávy pouze účastníci.",
+        osGuideCleanTitle: "Vymazání zpráv a relace",
+        osGuideClean: "Aplikace neukládá historii rozhovorů a vyhledávání do cloudu ani externí databáze. Rozhovor a místnost můžete okamžitě vyčistit a při zavření nebo vypnutí se dočasná data automaticky odstraní z paměti."
+      },
+      sl: {
+        osGuideTitle: "Vodnik za namestitev in uporabo Tishina-OS",
+        osGuideIntroTitle: "Kaj je Tishina-OS",
+        osGuideIntro: "Tishina-OS je zasebno delovno okolje in operacijski sistem za namizni in prenosni računalnik, ustvarjen za zaščito osebnih podatkov, komunikacije in iskanja brez sledenja. Sistem deluje brez registracije, telefonske številke, e-pošte ali osrednjega strežnika, ki beleži vaše dejavnosti. Združuje neposredno šifrirano povezavo med napravami, iskanje brez oglasov in profilov ter vgrajeno zaščito zasebnosti. Podprtih je 10 jezikov.",
+        osGuideInstallTitle: "Namestitev",
+        osGuideInstallWeb: "Prenosni ali namizni računalnik (spletna aplikacija): odprite Tishina-OS iz razdelka »Prenesi« v Chromu ali Edgeu, pritisnite ikono »Namesti« v naslovni vrstici in jo dodajte kot samostojno aplikacijo.",
+        osGuideInstallSystem: "Namestitev sistema na računalnik (Tishina-OS): zaženite pripravljeno sliko na prenosnem ali namiznem računalniku za popolno izolacijo programov, zaščito s požarnim zidom in delo brez sledi.",
+        osGuideInstallUsb: "Prenosni način s ključka USB (Tishina-OS Live): priključite pripravljeni ključek USB in zaženite sistem neposredno v delovnem pomnilniku (RAM), ne da bi na trdem disku pustili sledi.",
+        osGuideFirstTitle: "Prva prijava",
+        osGuideFirst: "Izberite enega od 10 jezikov, do konca preberite vseh devet razdelkov pogojev zasebnosti in pritisnite »Sprejmem«. Pozneje lahko vedno odprete »Pogoji« in jih znova pregledate.",
+        osGuideSearchTitle: "Zasebno iskanje brez sledenja",
+        osGuideSearch: "Uporabite vgrajeni iskalnik za prosto iskanje po internetu brez oglaševalskih profilov, sledilnih piškotkov, telemetrije ali shranjevanja zgodovine iskanja.",
+        osGuideRoomTitle: "Neposredna šifrirana soba (P2P)",
+        osGuideRoom: "Vnaprej se dogovorite za skupno skrivno kodo sobe. Vnesite vzdevek in isto skrivno kodo za neposredno povezavo med napravami (Peer-to-Peer), brez registracije ali vmesnega strežnika. Med pogovorom sporočila vidijo samo udeleženci.",
+        osGuideCleanTitle: "Brisanje sporočil in seje",
+        osGuideClean: "Aplikacija ne shranjuje zgodovine pogovorov in iskanj v oblak ali zunanjo zbirko podatkov. Pogovor in sobo lahko takoj počistite, ob zaprtju ali izklopu pa se začasni podatki samodejno odstranijo iz pomnilnika."
+      },
+      en: {
+        osGuideTitle: "Tishina-OS Installation and User Guide",
+        osGuideIntroTitle: "What is Tishina-OS",
+        osGuideIntro: "Tishina-OS is a private workspace and operating system for desktop and laptop computers, created to protect personal data, communication, and searching without tracking. The system works without registration, a phone number, email, or a central server recording your activities. It combines a direct encrypted peer-to-peer connection, search without ads or profiles, and built-in privacy protections. It supports 10 languages.",
+        osGuideInstallTitle: "Installation",
+        osGuideInstallWeb: "Laptop or computer (web app): open Tishina-OS from the Download section in Chrome or Edge, click the Install icon in the address bar, and add it as a standalone app.",
+        osGuideInstallSystem: "System installation on a computer (Tishina-OS): boot the prepared image on a laptop or desktop computer for complete application isolation, firewall protection, and operation without traces.",
+        osGuideInstallUsb: "Portable mode from a USB drive (Tishina-OS Live): plug in the prepared USB drive and boot the system directly into RAM without leaving traces on the hard drive.",
+        osGuideFirstTitle: "First login",
+        osGuideFirst: "Choose one of the 10 languages, read all nine sections of the privacy terms to the end, and click Accept. You can always open Terms later and review them again.",
+        osGuideSearchTitle: "Private search without tracking",
+        osGuideSearch: "Use the built-in search engine to search the internet freely without advertising profiles, tracking cookies, telemetry, or saved search history.",
+        osGuideRoomTitle: "Direct encrypted room (P2P)",
+        osGuideRoom: "Agree on a shared secret room code in advance. Enter a pseudonym and the same secret code to connect directly from device to device (Peer-to-Peer), without registration or an intermediary server. During the conversation, messages are visible only to participants.",
+        osGuideCleanTitle: "Clearing messages and the session",
+        osGuideClean: "The application does not store conversation or search history in the cloud or an external database. You can instantly clear the conversation and the room, and temporary data is automatically removed from memory when closing or shutting down."
+      }
+    };
+    Object.keys(fullOsGuideCopy).forEach((language) => Object.assign(dictionaries[language], fullOsGuideCopy[language]));
 
     const chatGuideCopy = {
       bg: {

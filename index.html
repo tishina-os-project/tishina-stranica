@@ -172,7 +172,7 @@
     .simple-message { max-width: 860px; margin: 0 auto; color: #e2e8f0; font-size: clamp(18px, 2.1vw, 24px); line-height: 1.55; text-align: center; }
     .chat-view-content, .os-view-content { display: flex; flex-direction: column; align-items: center; gap: 18px; }
     .chat-view-icon, .os-view-icon { display: block; width: 88px; height: 88px; border-radius: 20px; }
-    #chat.view.active { overflow-y: auto; }
+    #chat.view.active, #download.view.active { overflow-y: auto; }
     .chat-guide { width: 100%; max-width: 760px; padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: rgba(15, 23, 42, .78); text-align: left; }
     .chat-guide h2 { margin: 0 0 18px; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; }
     .chat-guide h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
@@ -429,6 +429,7 @@
           <p class="simple-message" data-i18n="communityText">Целият код на проекта е напълно открит и достъпен за свободна проверка от всеки. Тук можете да разгледате публичните файлове, да споделите своето мнение или да оставите отзив. Пълната прозрачност гарантира, че в системата няма скрити функции.</p>
         </section>
         <section class="view" id="download" data-i18n-aria-label="navDownload">
+          <p data-i18n="downloadIntro">Официалният системен образ Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) вече е наличен за изтегляне и записване на USB флашка или инсталиране на лаптоп. Предоставени са криптографски контролни суми SHA-256 и SHA3-512.</p>
           <div class="download-table-wrap">
             <table class="download-table">
               <thead><tr><th scope="col" data-i18n="downloadHeaderDevice">Устройство</th><th scope="col" data-i18n="downloadHeaderProduct">Продукт</th><th scope="col" data-i18n="downloadHeaderStatus">Статус</th></tr></thead>
@@ -443,13 +444,13 @@
                   <td><span class="bezglas-product"><img src="./tishina-os-icon.svg" alt="" aria-hidden="true"><span>Tishina-OS</span></span></td>
                   <td>
                     <a class="button install-button" href="https://github.com/tishina-os-project/Tishina-OS/releases/download/v1.0.15/Tishina-OS-amd64.iso" data-i18n="installButton">Изтегли</a>
-                    <p class="iso-details">~1.76 GB<br><a href="https://github.com/tishina-os-project/Tishina-OS/releases/tag/v1.0.15" target="_blank" rel="noopener noreferrer" data-i18n="checksum">Проверка: SHA256 / SHA3-512</a></p>
+                    <p class="iso-details">~1.68 GB<br><a href="https://github.com/tishina-os-project/Tishina-OS/releases/tag/v1.0.15" target="_blank" rel="noopener noreferrer" data-i18n="checksum">Проверка: SHA-256 / SHA3-512</a></p>
                   </td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="deviceUsb">USB флашка</th>
                   <td>Tishina-OS Live</td>
-                  <td data-i18n="osMessage">В процес на разработка</td>
+                  <td data-i18n="osMessage">Наличен за изтегляне</td>
                 </tr>
               </tbody>
             </table>
@@ -1080,70 +1081,70 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
     const stepTwoCopy = {
       bg: {
         navHome: "Начало", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub & Отзиви", navDownload: "Изтегли",
-        osMessage: "В процес на разработка",
+        osMessage: "Наличен за изтегляне",
         chatText: "Bezglas Chat позволява директен криптиран разговор само между двама души, без централен сървър да чете или запазва съобщенията ви. Влизате за секунди без регистрация, без телефонни номера и без лични профили. След приключване на разговора не остава никаква история.",
         communityText: "Целият код на проекта е напълно открит и достъпен за свободна проверка от всеки. Тук можете да разгледате публичните файлове, да споделите своето мнение или да оставите отзив. Пълната прозрачност гарантира, че в системата няма скрити функции.",
         termsTitle: "Условия"
       },
       ru: {
         navHome: "Главная", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub и отзывы", navDownload: "Скачать",
-        osMessage: "В процессе разработки",
+        osMessage: "Доступен для скачивания",
         chatText: "Bezglas Chat позволяет вести прямой зашифрованный разговор только между двумя людьми, без центрального сервера, который читает или сохраняет ваши сообщения. Вы входите за секунды без регистрации, без номеров телефонов и без личных профилей. После завершения разговора не остаётся никакой истории.",
         communityText: "Весь код проекта полностью открыт и доступен каждому для свободной проверки. Здесь вы можете просмотреть публичные файлы, поделиться своим мнением или оставить отзыв. Полная прозрачность гарантирует, что в системе нет скрытых функций.",
         termsTitle: "Условия"
       },
       uk: {
         navHome: "Головна", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub і відгуки", navDownload: "Завантажити",
-        osMessage: "У процесі розробки",
+        osMessage: "Доступний для завантаження",
         chatText: "Bezglas Chat дає змогу вести пряму зашифровану розмову лише між двома людьми, без центрального сервера, який читає або зберігає ваші повідомлення. Ви входите за секунди без реєстрації, без номерів телефонів і без особистих профілів. Після завершення розмови не залишається жодної історії.",
         communityText: "Увесь код проєкту повністю відкритий і доступний кожному для вільної перевірки. Тут ви можете переглянути публічні файли, поділитися своєю думкою або залишити відгук. Повна прозорість гарантує, що в системі немає прихованих функцій.",
         termsTitle: "Умови"
       },
       sr: {
         navHome: "Početna", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub i utisci", navDownload: "Preuzmi",
-        osMessage: "U razvoju",
+        osMessage: "Dostupan za preuzimanje",
         chatText: "Bezglas Chat omogućava direktan šifrovan razgovor samo između dve osobe, bez centralnog servera koji čita ili čuva vaše poruke. Prijavljujete se za nekoliko sekundi bez registracije, bez telefonskih brojeva i bez ličnih profila. Nakon završetka razgovora ne ostaje nikakva istorija.",
         communityText: "Celokupan kod projekta je potpuno otvoren i svima dostupan za slobodnu proveru. Ovde možete pregledati javne datoteke, podeliti svoje mišljenje ili ostaviti utisak. Potpuna transparentnost garantuje da u sistemu nema skrivenih funkcija.",
         termsTitle: "Uslovi"
       },
       hr: {
         navHome: "Početna", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub i recenzije", navDownload: "Preuzmi",
-        osMessage: "U razvoju",
+        osMessage: "Dostupan za preuzimanje",
         chatText: "Bezglas Chat omogućuje izravan šifrirani razgovor samo između dvije osobe, bez središnjeg poslužitelja koji čita ili čuva vaše poruke. Prijavljujete se za nekoliko sekundi bez registracije, bez telefonskih brojeva i bez osobnih profila. Nakon završetka razgovora ne ostaje nikakva povijest.",
         communityText: "Cjelokupan kod projekta potpuno je otvoren i svima dostupan za slobodnu provjeru. Ovdje možete pregledati javne datoteke, podijeliti svoje mišljenje ili ostaviti recenziju. Potpuna transparentnost jamči da u sustavu nema skrivenih funkcija.",
         termsTitle: "Uvjeti"
       },
       pl: {
         navHome: "Strona główna", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub i opinie", navDownload: "Pobierz",
-        osMessage: "W trakcie rozwoju",
+        osMessage: "Dostępny do pobrania",
         chatText: "Bezglas Chat umożliwia bezpośrednią, szyfrowaną rozmowę tylko między dwiema osobami, bez centralnego serwera odczytującego lub zapisującego wiadomości. Dołączasz w kilka sekund, bez rejestracji, numerów telefonu i osobistych profili. Po zakończeniu rozmowy nie pozostaje żadna historia.",
         communityText: "Cały kod projektu jest w pełni otwarty i dostępny dla każdego do swobodnej weryfikacji. Możesz tutaj przeglądać publiczne pliki, podzielić się swoją opinią lub zostawić recenzję. Pełna przejrzystość gwarantuje, że w systemie nie ma ukrytych funkcji.",
         termsTitle: "Warunki"
       },
       cs: {
         navHome: "Domů", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub a recenze", navDownload: "Stáhnout",
-        osMessage: "Ve vývoji",
+        osMessage: "Dostupný ke stažení",
         chatText: "Bezglas Chat umožňuje přímý šifrovaný rozhovor pouze mezi dvěma lidmi, bez centrálního serveru, který čte nebo ukládá vaše zprávy. Připojíte se během několika sekund bez registrace, telefonních čísel a osobních profilů. Po skončení rozhovoru nezůstane žádná historie.",
         communityText: "Veškerý kód projektu je zcela otevřený a každému dostupný k volné kontrole. Zde si můžete prohlédnout veřejné soubory, sdílet svůj názor nebo zanechat recenzi. Úplná transparentnost zaručuje, že v systému nejsou žádné skryté funkce.",
         termsTitle: "Podmínky"
       },
       sk: {
         navHome: "Domov", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub a recenzie", navDownload: "Stiahnuť",
-        osMessage: "Vo vývoji",
+        osMessage: "Dostupný na stiahnutie",
         chatText: "Bezglas Chat umožňuje priamy šifrovaný rozhovor iba medzi dvoma ľuďmi, bez centrálneho servera, ktorý číta alebo ukladá vaše správy. Pripojíte sa za pár sekúnd bez registrácie, telefónnych čísel a osobných profilov. Po skončení rozhovoru nezostane žiadna história.",
         communityText: "Celý kód projektu je úplne otvorený a každému dostupný na slobodnú kontrolu. Tu si môžete prezrieť verejné súbory, podeliť sa o svoj názor alebo zanechať recenziu. Úplná transparentnosť zaručuje, že v systéme nie sú žiadne skryté funkcie.",
         termsTitle: "Podmienky"
       },
       sl: {
         navHome: "Domov", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub in mnenja", navDownload: "Prenesi",
-        osMessage: "V razvoju",
+        osMessage: "Na voljo za prenos",
         chatText: "Bezglas Chat omogoča neposreden šifriran pogovor samo med dvema osebama, brez osrednjega strežnika, ki bi bral ali shranjeval vaša sporočila. Prijavite se v nekaj sekundah, brez registracije, telefonskih številk in osebnih profilov. Po koncu pogovora ne ostane nobena zgodovina.",
         communityText: "Celotna koda projekta je popolnoma odprta in vsakomur prosto dostopna za pregled. Tukaj si lahko ogledate javne datoteke, delite svoje mnenje ali oddate oceno. Popolna preglednost zagotavlja, da v sistemu ni skritih funkcij.",
         termsTitle: "Pogoji"
       },
       en: {
         navHome: "Home", navOs: "Tishina-OS", navChat: "Bezglas Chat", navCommunity: "GitHub & Feedback", navDownload: "Download",
-        osMessage: "In development",
+        osMessage: "Available to download",
         chatText: "Bezglas Chat lets only two people have a direct encrypted conversation, without a central server reading or saving your messages. You join in seconds without registration, phone numbers, or personal profiles. Once the conversation ends, no history remains.",
         communityText: "The project's entire code is fully open and freely available for anyone to review. Here you can browse the public files, share your opinion, or leave feedback. Full transparency guarantees that there are no hidden features in the system.",
         termsTitle: "Terms"
@@ -1157,7 +1158,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Адресната лента отваря директно само точни уеб адреси без външни търсачки; за скриване на IP адреса използвайте защитен браузър за анонимност или пълната система Tishina-OS, а за по-малко локални следи на устройството — режим Инкогнито (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat осъществява директна криптирана връзка между устройствата без централен сървър да съхранява съдържанието.",
         termsPoint4: "Потребителят носи пълна отговорност за своите действия и посещаваните външни сайтове.",
-        downloadIntro: "Изберете подходящата версия според вашето устройство. За телефон можете да инсталирате директно Bezglas Chat за напълно анонимни разговори, а пълната операционна система Tishina-OS за компютър е в процес на разработка.",
+        downloadIntro: "Официалният системен образ Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) вече е наличен за изтегляне и записване на USB флашка или инсталиране на лаптоп. Предоставени са криптографски контролни суми SHA-256 и SHA3-512.",
         downloadHeaderDevice: "Устройство", downloadHeaderStatus: "Статус", downloadHeaderDescription: "Описание", downloadHeaderActions: "Действия",
         phoneName: "Телефон — Bezglas Chat", activeStatus: "Активен",
         phoneDescription: "Директен криптиран разговор само между двама души, без сървър да чете или запазва съобщенията ви. Инсталира се като самостоятелна икона на телефона без регистрация и телефонен номер.",
@@ -1166,7 +1167,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB флашка — Tishina-OS Live",
         usbDescription: "Преносима система на флашка с вграден Bezglas Chat, която работи директно в паметта на компютъра. След изключване на компютъра не остава никаква следа на диска.",
         installButton: "Изтегли",
-        checksum: "Проверка: SHA256 / SHA3-512",
+        checksum: "Проверка: SHA-256 / SHA3-512",
         installGuide: "Как се инсталира на телефон: Натиснете бутона Инсталирай до Bezglas Chat. Ако телефонът не го инсталира автоматично, отворете менюто на браузъра горе или долу вдясно и изберете Добавяне към началния екран."
       },
       ru: {
@@ -1174,7 +1175,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Адресная строка напрямую открывает только точные веб-адреса без внешних поисковых систем; чтобы скрыть IP-адрес, используйте защищённый браузер для анонимности или полную систему Tishina-OS, а чтобы оставить меньше локальных следов на устройстве — режим инкогнито (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat устанавливает прямое зашифрованное соединение между устройствами без хранения содержимого центральным сервером.",
         termsPoint4: "Пользователь несёт полную ответственность за свои действия и посещаемые внешние сайты.",
-        downloadIntro: "Выберите подходящую версию для своего устройства. На телефон можно установить Bezglas Chat напрямую для полностью анонимных разговоров, а полная операционная система Tishina-OS для компьютера находится в разработке.",
+        downloadIntro: "Официальный образ системы Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) уже доступен для скачивания и записи на USB-накопитель или установки на ноутбук. Предоставлены криптографические контрольные суммы SHA-256 и SHA3-512.",
         downloadHeaderDevice: "Устройство", downloadHeaderStatus: "Статус", downloadHeaderDescription: "Описание", downloadHeaderActions: "Действия",
         phoneName: "Телефон — Bezglas Chat", activeStatus: "Активен",
         phoneDescription: "Прямой зашифрованный разговор только между двумя людьми, без сервера, который читает или сохраняет ваши сообщения. Устанавливается на телефон как отдельный значок без регистрации и номера телефона.",
@@ -1183,7 +1184,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB-накопитель — Tishina-OS Live",
         usbDescription: "Переносная система на USB-накопителе со встроенным Bezglas Chat, которая работает непосредственно в памяти компьютера. После выключения компьютера на диске не остаётся никаких следов.",
         installButton: "Скачать",
-        checksum: "Проверка: SHA256 / SHA3-512",
+        checksum: "Проверка: SHA-256 / SHA3-512",
         installGuide: "Как установить на телефон: нажмите кнопку «Установить» рядом с Bezglas Chat. Если телефон не установит его автоматически, откройте меню браузера вверху или внизу справа и выберите «Добавить на главный экран»."
       },
       uk: {
@@ -1191,7 +1192,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Адресний рядок безпосередньо відкриває лише точні вебадреси без зовнішніх пошукових систем; щоб приховати IP-адресу, використовуйте захищений браузер для анонімності або повну систему Tishina-OS, а щоб залишити менше локальних слідів на пристрої — режим Інкогніто (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat встановлює пряме зашифроване з’єднання між пристроями без збереження вмісту центральним сервером.",
         termsPoint4: "Користувач несе повну відповідальність за свої дії та відвідувані зовнішні сайти.",
-        downloadIntro: "Оберіть відповідну версію для свого пристрою. На телефон можна безпосередньо встановити Bezglas Chat для повністю анонімних розмов, а повна операційна система Tishina-OS для комп’ютера перебуває в розробці.",
+        downloadIntro: "Офіційний образ системи Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) вже доступний для завантаження та запису на USB-флешку або встановлення на ноутбук. Надано криптографічні контрольні суми SHA-256 і SHA3-512.",
         downloadHeaderDevice: "Пристрій", downloadHeaderStatus: "Статус", downloadHeaderDescription: "Опис", downloadHeaderActions: "Дії",
         phoneName: "Телефон — Bezglas Chat", activeStatus: "Активний",
         phoneDescription: "Пряма зашифрована розмова лише між двома людьми, без сервера, який читає або зберігає ваші повідомлення. Встановлюється на телефон як окрема іконка без реєстрації та номера телефону.",
@@ -1200,7 +1201,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB-флешка — Tishina-OS Live",
         usbDescription: "Переносна система на флешці з вбудованим Bezglas Chat, яка працює безпосередньо в пам’яті комп’ютера. Після вимкнення комп’ютера на диску не залишається жодного сліду.",
         installButton: "Завантажити",
-        checksum: "Перевірка: SHA256 / SHA3-512",
+        checksum: "Перевірка: SHA-256 / SHA3-512",
         installGuide: "Як встановити на телефон: натисніть кнопку «Встановити» поруч із Bezglas Chat. Якщо телефон не встановить його автоматично, відкрийте меню браузера вгорі або внизу праворуч і виберіть «Додати на головний екран»."
       },
       sr: {
@@ -1208,7 +1209,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Adresna traka direktno otvara samo tačne veb-adrese bez spoljnih pretraživača; za skrivanje IP adrese koristite zaštićeni pregledač za anonimnost ili puni sistem Tishina-OS, a za manje lokalnih tragova na uređaju — režim bez beleženja istorije (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat uspostavlja direktnu šifrovanu vezu između uređaja, bez centralnog servera koji čuva sadržaj.",
         termsPoint4: "Korisnik snosi punu odgovornost za svoje postupke i posećene spoljne sajtove.",
-        downloadIntro: "Izaberite odgovarajuću verziju za svoj uređaj. Na telefon možete direktno instalirati Bezglas Chat za potpuno anonimne razgovore, dok je pun operativni sistem Tishina-OS za računar u razvoju.",
+        downloadIntro: "Zvanični sistemski imidž Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) sada je dostupan za preuzimanje i zapisivanje na USB fleš-disk ili instalaciju na laptop. Dostupne su kriptografske kontrolne sume SHA-256 i SHA3-512.",
         downloadHeaderDevice: "Uređaj", downloadHeaderStatus: "Status", downloadHeaderDescription: "Opis", downloadHeaderActions: "Radnje",
         phoneName: "Telefon — Bezglas Chat", activeStatus: "Aktivan",
         phoneDescription: "Direktan šifrovan razgovor samo između dve osobe, bez servera koji čita ili čuva vaše poruke. Instalira se na telefon kao samostalna ikona, bez registracije i broja telefona.",
@@ -1217,7 +1218,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB fleš-disk — Tishina-OS Live",
         usbDescription: "Prenosivi sistem na fleš-disku sa ugrađenim Bezglas Chat, koji radi direktno u memoriji računara. Nakon isključivanja računara ne ostaje nikakav trag na disku.",
         installButton: "Preuzmi",
-        checksum: "Provera: SHA256 / SHA3-512",
+        checksum: "Provera: SHA-256 / SHA3-512",
         installGuide: "Kako instalirati na telefon: Pritisnite dugme Instaliraj pored Bezglas Chat. Ako telefon ne instalira aplikaciju automatski, otvorite meni pregledača gore desno ili dole desno i izaberite Dodaj na početni ekran."
       },
       hr: {
@@ -1225,7 +1226,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Adresna traka izravno otvara samo točne web-adrese bez vanjskih tražilica; za skrivanje IP adrese koristite zaštićeni preglednik za anonimnost ili cijeli sustav Tishina-OS, a za manje lokalnih tragova na uređaju — anonimni način rada (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat uspostavlja izravnu šifriranu vezu između uređaja, bez središnjeg poslužitelja koji pohranjuje sadržaj.",
         termsPoint4: "Korisnik snosi punu odgovornost za svoje postupke i posjećene vanjske stranice.",
-        downloadIntro: "Odaberite odgovarajuću verziju za svoj uređaj. Na telefon možete izravno instalirati Bezglas Chat za potpuno anonimne razgovore, dok je cjeloviti operacijski sustav Tishina-OS za računalo u razvoju.",
+        downloadIntro: "Službena sistemska slika Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) sada je dostupna za preuzimanje i zapisivanje na USB memoriju ili instalaciju na prijenosno računalo. Dostupni su kriptografski kontrolni zbrojevi SHA-256 i SHA3-512.",
         downloadHeaderDevice: "Uređaj", downloadHeaderStatus: "Status", downloadHeaderDescription: "Opis", downloadHeaderActions: "Radnje",
         phoneName: "Telefon — Bezglas Chat", activeStatus: "Aktivan",
         phoneDescription: "Izravan šifrirani razgovor samo između dvije osobe, bez poslužitelja koji čita ili čuva vaše poruke. Instalira se na telefon kao samostalna ikona, bez registracije i telefonskog broja.",
@@ -1234,7 +1235,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB memorija — Tishina-OS Live",
         usbDescription: "Prijenosni sustav na USB memoriji s ugrađenim Bezglas Chat koji radi izravno u memoriji računala. Nakon isključivanja računala na disku ne ostaje nikakav trag.",
         installButton: "Preuzmi",
-        checksum: "Provjera: SHA256 / SHA3-512",
+        checksum: "Provjera: SHA-256 / SHA3-512",
         installGuide: "Kako instalirati na telefon: pritisnite gumb Instaliraj pokraj Bezglas Chat. Ako se telefon ne instalira automatski, otvorite izbornik preglednika gore ili dolje desno i odaberite Dodaj na početni zaslon."
       },
       pl: {
@@ -1242,7 +1243,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Pasek adresu otwiera bezpośrednio tylko dokładne adresy internetowe, bez zewnętrznych wyszukiwarek; aby ukryć adres IP, użyj bezpiecznej przeglądarki zapewniającej anonimowość lub pełnego systemu Tishina-OS, a aby pozostawić mniej lokalnych śladów na urządzeniu — trybu incognito (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat nawiązuje bezpośrednie, szyfrowane połączenie między urządzeniami, bez centralnego serwera przechowującego treść.",
         termsPoint4: "Użytkownik ponosi pełną odpowiedzialność za swoje działania i odwiedzane strony zewnętrzne.",
-        downloadIntro: "Wybierz wersję odpowiednią dla swojego urządzenia. Na telefonie możesz zainstalować Bezglas Chat bezpośrednio, aby prowadzić w pełni anonimowe rozmowy, a pełny system operacyjny Tishina-OS na komputer jest w trakcie opracowywania.",
+        downloadIntro: "Oficjalny obraz systemu Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) jest już dostępny do pobrania i zapisania na pamięci USB lub zainstalowania na laptopie. Dostępne są kryptograficzne sumy kontrolne SHA-256 i SHA3-512.",
         downloadHeaderDevice: "Urządzenie", downloadHeaderStatus: "Status", downloadHeaderDescription: "Opis", downloadHeaderActions: "Działania",
         phoneName: "Telefon — Bezglas Chat", activeStatus: "Aktywny",
         phoneDescription: "Bezpośrednia, szyfrowana rozmowa tylko między dwiema osobami, bez serwera odczytującego lub zapisującego wiadomości. Instaluje się na telefonie jako samodzielna ikona, bez rejestracji i numeru telefonu.",
@@ -1251,7 +1252,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "Pamięć USB — Tishina-OS Live",
         usbDescription: "Przenośny system na pamięci USB z wbudowanym Bezglas Chat, działający bezpośrednio w pamięci komputera. Po wyłączeniu komputera na dysku nie pozostaje żaden ślad.",
         installButton: "Pobierz",
-        checksum: "Weryfikacja: SHA256 / SHA3-512",
+        checksum: "Weryfikacja: SHA-256 / SHA3-512",
         installGuide: "Jak zainstalować na telefonie: naciśnij przycisk Zainstaluj obok Bezglas Chat. Jeśli telefon nie zainstaluje go automatycznie, otwórz menu przeglądarki u góry lub w prawym dolnym rogu i wybierz Dodaj do ekranu głównego."
       },
       cs: {
@@ -1259,7 +1260,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Adresní řádek přímo otevírá pouze přesné webové adresy bez externích vyhledávačů; ke skrytí IP adresy použijte zabezpečený anonymní prohlížeč nebo plný systém Tishina-OS a pro méně místních stop v zařízení anonymní režim (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat navazuje přímé šifrované spojení mezi zařízeními, aniž by centrální server ukládal obsah.",
         termsPoint4: "Uživatel nese plnou odpovědnost za své jednání a navštěvované externí weby.",
-        downloadIntro: "Vyberte vhodnou verzi pro své zařízení. Do telefonu můžete přímo nainstalovat Bezglas Chat pro zcela anonymní konverzace; plný operační systém Tishina-OS pro počítač je ve vývoji.",
+        downloadIntro: "Oficiální obraz systému Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) je nyní k dispozici ke stažení a zápisu na USB flash disk nebo k instalaci na notebook. K dispozici jsou kryptografické kontrolní součty SHA-256 a SHA3-512.",
         downloadHeaderDevice: "Zařízení", downloadHeaderStatus: "Stav", downloadHeaderDescription: "Popis", downloadHeaderActions: "Akce",
         phoneName: "Telefon — Bezglas Chat", activeStatus: "Aktivní",
         phoneDescription: "Přímý šifrovaný rozhovor pouze mezi dvěma lidmi, bez serveru, který čte nebo ukládá vaše zprávy. Nainstaluje se do telefonu jako samostatná ikona bez registrace a telefonního čísla.",
@@ -1268,7 +1269,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB flash disk — Tishina-OS Live",
         usbDescription: "Přenosný systém na flash disku s integrovaným Bezglas Chat, který běží přímo v paměti počítače. Po vypnutí počítače nezůstane na disku žádná stopa.",
         installButton: "Stáhnout",
-        checksum: "Ověření: SHA256 / SHA3-512",
+        checksum: "Ověření: SHA-256 / SHA3-512",
         installGuide: "Jak nainstalovat do telefonu: Stiskněte tlačítko Nainstalovat vedle Bezglas Chat. Pokud telefon aplikaci nenainstaluje automaticky, otevřete nabídku prohlížeče nahoře nebo vpravo dole a vyberte Přidat na plochu."
       },
       sk: {
@@ -1276,7 +1277,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Panel s adresou priamo otvára iba presné webové adresy bez externých vyhľadávačov; na skrytie IP adresy použite zabezpečený anonymný prehliadač alebo plný systém Tishina-OS a na zanechanie menšieho množstva miestnych stôp v zariadení režim inkognito (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat vytvára priame šifrované spojenie medzi zariadeniami bez toho, aby centrálny server ukladal obsah.",
         termsPoint4: "Používateľ nesie plnú zodpovednosť za svoje konanie a navštevované externé stránky.",
-        downloadIntro: "Vyberte si vhodnú verziu podľa svojho zariadenia. Do telefónu môžete priamo nainštalovať Bezglas Chat na úplne anonymné rozhovory, zatiaľ čo plnohodnotný operačný systém Tishina-OS pre počítač je vo vývoji.",
+        downloadIntro: "Oficiálny obraz systému Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) je teraz dostupný na stiahnutie a zápis na USB flash disk alebo na inštaláciu do notebooku. K dispozícii sú kryptografické kontrolné súčty SHA-256 a SHA3-512.",
         downloadHeaderDevice: "Zariadenie", downloadHeaderStatus: "Stav", downloadHeaderDescription: "Opis", downloadHeaderActions: "Akcie",
         phoneName: "Telefón — Bezglas Chat", activeStatus: "Aktívny",
         phoneDescription: "Priamy šifrovaný rozhovor iba medzi dvoma ľuďmi, bez servera, ktorý číta alebo ukladá vaše správy. Nainštaluje sa do telefónu ako samostatná ikona bez registrácie a telefónneho čísla.",
@@ -1285,7 +1286,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB flash disk — Tishina-OS Live",
         usbDescription: "Prenosný systém na flash disku so vstavaným Bezglas Chat, ktorý funguje priamo v pamäti počítača. Po vypnutí počítača nezostane na disku žiadna stopa.",
         installButton: "Stiahnuť",
-        checksum: "Overenie: SHA256 / SHA3-512",
+        checksum: "Overenie: SHA-256 / SHA3-512",
         installGuide: "Ako nainštalovať do telefónu: Stlačte tlačidlo Nainštalovať vedľa Bezglas Chat. Ak ho telefón nenainštaluje automaticky, otvorte ponuku prehliadača hore alebo vpravo dole a vyberte Pridať na plochu."
       },
       sl: {
@@ -1293,7 +1294,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "Naslovna vrstica neposredno odpira samo točne spletne naslove brez zunanjih iskalnikov; za skrivanje naslova IP uporabite varen brskalnik za anonimnost ali celoten sistem Tishina-OS, za manj lokalnih sledi v napravi pa način brez beleženja zgodovine (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat vzpostavi neposredno šifrirano povezavo med napravama, ne da bi osrednji strežnik shranjeval vsebino.",
         termsPoint4: "Uporabnik v celoti odgovarja za svoja dejanja in obiskana zunanja spletna mesta.",
-        downloadIntro: "Izberite različico, primerno za svojo napravo. V telefon lahko neposredno namestite Bezglas Chat za popolnoma anonimne pogovore, polni operacijski sistem Tishina-OS za računalnik pa je v razvoju.",
+        downloadIntro: "Uradni sistemski posnetek Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) je zdaj na voljo za prenos in zapis na USB-ključek ali namestitev na prenosnik. Na voljo sta kriptografski kontrolni vsoti SHA-256 in SHA3-512.",
         downloadHeaderDevice: "Naprava", downloadHeaderStatus: "Stanje", downloadHeaderDescription: "Opis", downloadHeaderActions: "Dejanja",
         phoneName: "Telefon — Bezglas Chat", activeStatus: "Aktiven",
         phoneDescription: "Neposreden šifriran pogovor samo med dvema osebama, brez strežnika, ki bi bral ali shranjeval vaša sporočila. Namesti se v telefon kot samostojna ikona, brez registracije in telefonske številke.",
@@ -1302,7 +1303,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB-ključek — Tishina-OS Live",
         usbDescription: "Prenosni sistem na USB-ključku z vgrajenim Bezglas Chat, ki deluje neposredno v pomnilniku računalnika. Po izklopu računalnika na disku ne ostane nobena sled.",
         installButton: "Prenesi",
-        checksum: "Preverjanje: SHA256 / SHA3-512",
+        checksum: "Preverjanje: SHA-256 / SHA3-512",
         installGuide: "Kako namestiti v telefon: Pritisnite gumb Namesti ob Bezglas Chat. Če telefon aplikacije ne namesti samodejno, odprite meni brskalnika zgoraj ali spodaj desno in izberite Dodaj na začetni zaslon."
       },
       en: {
@@ -1310,7 +1311,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         termsPoint2: "The address bar opens only exact web addresses directly, without external search engines; to hide your IP address, use a secure anonymity browser or the full Tishina-OS system, and to leave fewer local traces on your device, use Incognito mode (Ctrl+Shift+N).",
         termsPoint3: "Bezglas Chat establishes a direct encrypted connection between devices without a central server storing the content.",
         termsPoint4: "The user is fully responsible for their actions and the external websites they visit.",
-        downloadIntro: "Choose the version that suits your device. You can install Bezglas Chat directly on a phone for fully anonymous conversations, while the full Tishina-OS operating system for computers is in development.",
+        downloadIntro: "The official system image Tishina-OS-amd64.iso (v1.0.15, ~1.68 GB) is now available to download and write to a USB flash drive or install on a laptop. Cryptographic SHA-256 and SHA3-512 checksums are provided.",
         downloadHeaderDevice: "Device", downloadHeaderStatus: "Status", downloadHeaderDescription: "Description", downloadHeaderActions: "Actions",
         phoneName: "Phone — Bezglas Chat", activeStatus: "Active",
         phoneDescription: "Direct encrypted conversation between only two people, with no server reading or saving your messages. Installs on the phone as a standalone icon, with no registration or phone number.",
@@ -1319,7 +1320,7 @@ window.__AUTHOR__ = "Създадено и сглобено от Георги П
         usbName: "USB flash drive — Tishina-OS Live",
         usbDescription: "A portable USB drive system with Bezglas Chat built in that runs directly in the computer's memory. After the computer is shut down, no trace remains on the disk.",
         installButton: "Download",
-        checksum: "Verify: SHA256 / SHA3-512",
+        checksum: "Verify: SHA-256 / SHA3-512",
         installGuide: "How to install on a phone: Press the Install button next to Bezglas Chat. If the phone does not install it automatically, open the browser menu at the top or bottom right and select Add to Home Screen."
       }
     };
